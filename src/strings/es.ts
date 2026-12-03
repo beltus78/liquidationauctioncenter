@@ -111,6 +111,13 @@ export const es: Strings = {
   estNote: "El valor estimado en tienda se basa en el precio de lista habitual de este tipo de carga; cada lote varía.",
   manifestNote: "Manifiestos, fotos y videos adicionales disponibles a pedido para la mayoría de los lotes.",
   whatsapp: "WhatsApp",
+  waShort: "WhatsApp",
+  waChat: "Escríbenos por WhatsApp",
+  waBandKicker: "La forma más rápida de contactarnos",
+  waBandTitle: "Escríbenos por WhatsApp",
+  waBandText: "Envía un número de lote, tu presupuesto o una foto de tu tienda. Respondemos con disponibilidad y un total entregado para tu código postal.",
+  waStrip: "¿Dudas sobre un lote o el envío? Respuestas por WhatsApp.",
+  waMsg: "Hola Liquidation Auction Center, me interesan sus lotes de liquidación.",
   callUs: "Llámanos o envíanos un SMS",
 
   "u:units": "unidades",

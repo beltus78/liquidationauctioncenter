@@ -115,6 +115,13 @@ export const en = {
   estNote: "Estimated retail is based on typical MSRP for this kind of load; individual lots vary.",
   manifestNote: "Manifests, extra photos and video are available on request for most lots.",
   whatsapp: "WhatsApp us",
+  waShort: "WhatsApp",
+  waChat: "Chat on WhatsApp",
+  waBandKicker: "Fastest way to reach us",
+  waBandTitle: "Message us on WhatsApp",
+  waBandText: "Send a lot number, your budget or a photo of your store. We reply with availability and a delivered total for your ZIP or postal code.",
+  waStrip: "Questions about a lot or shipping? Get answers on WhatsApp.",
+  waMsg: "Hi Liquidation Auction Center, I am interested in your liquidation lots.",
   callUs: "Call or text us",
 
   // units

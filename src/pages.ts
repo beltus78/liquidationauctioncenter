@@ -1,6 +1,6 @@
 import { BY_SLUG, CAD_RATE, CATS, CA_PROV, CONDS, FEATURED, LOTS, MAX_PAY_DAYS, PAY_CA, PAY_US, SITE, SOURCES, TYPES, US_STATES, WIRE_ONLY_OVER_USD, toCur, type CatSlug, type Lot } from "./catalog";
 import { ABOUT, FAQ, HOW, PRIVACY, RETURNS, SHIPPING, TERMS } from "./content";
-import { esc, link, shown, lotCard, lotName, lotTitle, price, unitWord, cpu, countIn, type Page } from "./html";
+import { esc, link, shown, lotCard, lotName, lotTitle, price, unitWord, cpu, countIn, type Page, waBtn, waUrl, WA_ICON } from "./html";
 import { fill, money, num, tk, type T } from "./i18n";
 import { GUIDE_BY, guidesNewestFirst, renderMd } from "./guides";
 
@@ -32,7 +32,7 @@ function story(t: T) {
 <div class="story-text">${ch.map(([k, h, p, cta], i) => `<div class="chap" data-chap>
 ${i === 0 ? `<p class="pill">${esc(t.fixedPill)}</p>` : `<p class="kicker">${esc(k)}</p>`}
 ${i === 0 ? `<h1 class="h-hero">${heroTitle(h)}</h1>` : `<h2 class="h-hero">${heroTitle(h)}</h2>`}<p class="lead">${esc(p)}</p>
-${cta ? `<p class="links"><a class="btn btn-brass" href="${link(t.lang, "/lots")}">${esc(t.ctaBrowse)} →</a><a class="btn btn-ghost" href="${link(t.lang, "/order-list")}?mode=quote">${esc(t.ctaQuote)}</a></p>` : ""}</div>`).join("")}</div>
+${cta ? `<p class="links"><a class="btn btn-brass" href="${link(t.lang, "/lots")}">${esc(t.ctaBrowse)} →</a><a class="btn btn-ghost" href="${link(t.lang, "/order-list")}?mode=quote">${esc(t.ctaQuote)}</a>${waBtn(t)}</p>` : ""}</div>`).join("")}</div>
 <div class="story-visual"><div class="story-ring" aria-hidden="true"></div>
 ${STORY.map((c, i) => c.imgs.map((s, j) => { const sp = SPOTS[j]!; return `<div class="fly-pos" style="left:${sp.x}%;top:${sp.y}%;width:${sp.w}%"><span class="fly" data-fly="${i}"><img src="${src(s)}" alt="" width="640" height="480"${i === 0 ? (j < 2 ? ' fetchpriority="high"' : "") : ' loading="lazy"'}><i>${esc(t.lot)} ${1001 + i * 4 + j}</i></span></div>`; }).join("")).join("")}
 </div></div><p class="story-hint" aria-hidden="true">↓</p></div></section>`;
@@ -42,6 +42,9 @@ function heroTitle(h: string) {
   const m = h.match(/^(.*?[.!?])\s+(.+)$/);
   return m ? `${esc(m[1])} <em>${esc(m[2])}</em>` : esc(h);
 }
+
+const waBand = (t: T) => SITE.whatsapp ? `<section class="waband"><div class="wrap waband-in"><div class="waband-ic">${WA_ICON}</div><div class="waband-tx"><p class="kicker">${esc(t.waBandKicker)}</p><h2>${esc(t.waBandTitle)}</h2><p>${esc(t.waBandText)}</p></div><div class="waband-cta">${waBtn(t, t.waChat, "btn-xl")}<a class="waband-num" href="${waUrl(t)}" target="_blank" rel="noopener">${esc(SITE.whatsapp)}</a></div></div></section>` : "";
+const waStrip = (t: T) => SITE.whatsapp ? `<a class="wastrip" href="${waUrl(t)}" target="_blank" rel="noopener">${WA_ICON}<span>${esc(t.waStrip)}</span><b>${esc(t.waShort)} ${esc(SITE.whatsapp)} →</b></a>` : "";
 
 export function home(t: T): Page {
   const feat = FEATURED.map((s) => BY_SLUG.get(s)!).filter(Boolean);
@@ -58,14 +61,15 @@ export function home(t: T): Page {
 <div><b data-count="${CATS.length}">${CATS.length}</b><span>${esc(t.statCats)}</span></div>
 <div><b data-count="2">2</b><span>${esc(t.statCountries)}</span></div>
 <div><b data-count="${MAX_PAY_DAYS}">${MAX_PAY_DAYS}</b><span>${esc(t.statDays)}</span></div></div></section>
+${waBand(t)}
 <section class="wrap sec"><div class="sec-head"><h2 class="h-xl" data-split>${esc(t.featured)}</h2><a class="ul" href="${link(t.lang, "/lots")}">${esc(t.viewAll)} →</a></div>
-<div class="grid">${feat.map((l, i) => lotCard(t, l, i < 4)).join("")}</div></section>
+<div class="grid">${feat.map((l, i) => lotCard(t, l, i < 4)).join("")}</div>${waStrip(t)}</section>
 <section class="sec paper"><div class="wrap"><div class="sec-head"><h2 class="h-xl" data-split>${esc(t.shopBySize)}</h2></div>
 <div class="sizes" data-stagger>${sizes.map(([k, h, d]) => `<a class="size" href="${link(t.lang, k === "truckload" ? "/truckloads" : `/lots?type=${k}`)}"><img src="${sizeImg[k]}" alt="" loading="lazy" width="640" height="480"><span class="size-b"><b>${esc(h)}</b><small>${esc(d)}</small><em>${countIn((l) => l.type === k)} ${esc(t.statLots)} →</em></span></a>`).join("")}</div></div></section>
 <section class="wrap sec"><div class="sec-head"><h2 class="h-xl" data-split>${esc(t.shopByCat)}</h2></div>
-<ol class="cats" data-stagger>${CATS.map((c, i) => `<li><a href="${link(t.lang, `/lots/${c}`)}"><span class="cats-n">${String(i + 1).padStart(2, "0")}</span><span class="cats-h">${esc(tk(t, `cat:${c}`))}</span><span class="cats-d">${esc(tk(t, `catD:${c}`))}</span><span class="cats-c">${countIn((l) => l.cat === c)}</span></a></li>`).join("")}</ol></section>
+<ol class="cats" data-stagger>${CATS.map((c, i) => `<li><a href="${link(t.lang, `/lots/${c}`)}"><span class="cats-n">${String(i + 1).padStart(2, "0")}</span><span class="cats-h">${esc(tk(t, `cat:${c}`))}</span><span class="cats-d">${esc(tk(t, `catD:${c}`))}</span><span class="cats-c">${countIn((l) => l.cat === c)}</span></a></li>`).join("")}</ol>${waStrip(t)}</section>
 <section class="dark"><div class="wrap sec"><p class="kicker">${esc(t.howTitle)}</p><ol class="how" data-stagger>${how.map(([a, b], i) => `<li><span class="how-n">${i + 1}</span><h3>${esc(a)}</h3><p>${esc(b)}</p></li>`).join("")}</ol>
-<p><a class="btn btn-brass" href="${link(t.lang, "/how-it-works")}">${esc(t.navHow)} →</a></p></div></section>
+<p class="links"><a class="btn btn-brass" href="${link(t.lang, "/how-it-works")}">${esc(t.navHow)} →</a>${waBtn(t)}</p></div></section>
 <section class="wrap sec split"><div><h2 class="h-xl" data-split>${esc(t.insideTitle)}</h2><p class="lead muted">${esc(t.insideText)}</p>
 <ul class="whys" data-stagger>${why.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ul></div>
 <div class="mosaic"><img data-reveal="zoom" src="/photos/warehouse-racks.webp" alt="" loading="lazy" width="720" height="960"><img data-reveal="right" src="/photos/tools-truck.webp" alt="" loading="lazy" width="720" height="960"></div></section>
@@ -78,7 +82,7 @@ ${ctaBand(t)}</section>`,
   };
 }
 
-const ctaBand = (t: T) => `<div class="band"><h3>${esc(t.ctaBandTitle)}</h3><p>${esc(t.ctaBandText)}</p><p class="links"><a class="btn btn-brass" href="${link(t.lang, "/contact")}">${esc(t.navContact)} →</a>${SITE.phone ? `<a class="ul" href="tel:${SITE.phone.replace(/[^\d+]/g, "")}">${esc(t.callUs)}</a>` : `<a class="ul" href="mailto:${SITE.email}">${SITE.email}</a>`}</p></div>`;
+const ctaBand = (t: T) => `<div class="band"><h3>${esc(t.ctaBandTitle)}</h3><p>${esc(t.ctaBandText)}</p><p class="links">${waBtn(t)}<a class="btn btn-brass" href="${link(t.lang, "/contact")}">${esc(t.navContact)} →</a>${SITE.phone ? `<a class="ul" href="tel:${SITE.phone.replace(/[^\d+]/g, "")}">${esc(t.callUs)}</a>` : `<a class="ul" href="mailto:${SITE.email}">${SITE.email}</a>`}</p></div>`;
 
 // ---------- listings ----------
 type Filters = { cat?: string; type?: string; source?: string; cond?: string; sort?: string };

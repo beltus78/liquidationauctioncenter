@@ -111,6 +111,13 @@ export const fr: Strings = {
   estNote: "La valeur de détail estimée repose sur le PDSF habituel de ce type de chargement ; chaque lot varie.",
   manifestNote: "Manifestes, photos et vidéos supplémentaires disponibles sur demande pour la plupart des lots.",
   whatsapp: "WhatsApp",
+  waShort: "WhatsApp",
+  waChat: "Écrivez-nous sur WhatsApp",
+  waBandKicker: "Le moyen le plus rapide de nous joindre",
+  waBandTitle: "Écrivez-nous sur WhatsApp",
+  waBandText: "Envoyez un numéro de lot, votre budget ou une photo de votre magasin. Nous répondons avec la disponibilité et un total livré pour votre code postal.",
+  waStrip: "Une question sur un lot ou la livraison ? Réponse sur WhatsApp.",
+  waMsg: "Bonjour Liquidation Auction Center, je suis intéressé par vos lots de liquidation.",
   callUs: "Appelez-nous ou textez-nous",
 
   "u:units": "unités",

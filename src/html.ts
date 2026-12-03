@@ -7,6 +7,12 @@ const ADS = { id: "AW-18579092076", quote: "AW-18579092076/tabqCLDghL0dEOzkmZtF"
 export const esc = (v: unknown) =>
   String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
+/** WhatsApp icon + chat link (prefilled message in the page language). */
+export const WA_ICON = `<svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-2.9-1-4.9-3.9-5-4.1-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.6.3.1.2.1.7-.1 1.3Z"/></svg>`;
+export const waUrl = (t: T) => `https://wa.me/${SITE.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(t.waMsg)}`;
+/** Big green WhatsApp button. */
+export const waBtn = (t: T, label = t.waChat, cls = "") => SITE.whatsapp ? `<a class="btn btn-wa ${cls}" href="${waUrl(t)}" target="_blank" rel="noopener">${WA_ICON}<span>${esc(label)}</span></a>` : "";
+
 export type Page = {
   t: T; path: string; title: string; description: string; body: string;
   image?: string; jsonLd?: object[]; noindex?: boolean; scriptData?: Record<string, unknown>;
@@ -64,18 +70,19 @@ ${pg.noindex ? `<meta name="robots" content="noindex,follow">` : `<link rel="can
 ${VERIFY.google ? `<meta name="google-site-verification" content="${esc(VERIFY.google)}">` : ""}${VERIFY.bing ? `<meta name="msvalidate.01" content="${esc(VERIFY.bing)}">` : ""}
 <meta name="theme-color" content="#0E2219"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=3">
+<link rel="stylesheet" href="/styles.css?v=4">
 <script async src="https://www.googletagmanager.com/gtag/js?id=${ADS.id}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ADS.id}');${pg.path === "/thanks" ? `gtag('event','conversion',{send_to:'${ADS.quote}',value:1.0,currency:'USD'});` : ""}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(a)gtag('event','conversion',{send_to:'${ADS.whatsapp}',value:1.0,currency:'USD'});},true);</script>
 ${(pg.jsonLd ?? []).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("")}
 </head><body>
 <a class="skip" href="#main">${esc(t.skip)}</a>
 <div class="util"><div class="wrap util-in"><span>${esc(t.util)}</span>
-<span class="util-r"><a class="cur" href="?cur=${other}" rel="nofollow" title="${esc(t.currency)}"><b>${t.cur}</b> · ${other}</a>
+<span class="util-r">${SITE.whatsapp ? `<a class="util-wa" href="${waUrl(t)}" target="_blank" rel="noopener">${WA_ICON}<b>${esc(t.waShort)} ${esc(SITE.whatsapp)}</b></a>` : ""}<a class="cur" href="?cur=${other}" rel="nofollow" title="${esc(t.currency)}"><b>${t.cur}</b> · ${other}</a>
 <details class="langs"><summary aria-label="${esc(t.language)}">${L.toUpperCase()} ▾</summary><div class="langs-menu">${LANGS.map((l) => `<a hreflang="${l}" lang="${l}" href="${link(l, alts.includes(l) ? pg.path : "/")}"${l === L ? ' aria-current="true"' : ""}>${LANG_NAMES[l]}</a>`).join("")}</div></details></span></div></div>
 <header class="hd"><div class="wrap hd-in">
 <a href="${link(L, "/")}" class="hd-logo" aria-label="${SITE.name}">${LOGO}</a>
 <nav class="hd-nav" aria-label="Main">${nav.map(([p, n]) => `<a href="${link(L, p)}"${pg.path === p ? ' aria-current="page"' : ""}>${esc(n)}</a>`).join("")}</nav>
+${SITE.whatsapp ? `<a class="hd-wa" href="${waUrl(t)}" target="_blank" rel="noopener" aria-label="${esc(t.waChat)} ${esc(SITE.whatsapp)}">${WA_ICON}<span class="hd-wa-t"><small>${esc(t.waShort)}</small><b>${esc(SITE.whatsapp)}</b></span></a>` : ""}
 <a class="hd-list" href="${link(L, "/order-list")}"><span>${esc(t.navList)}</span><b data-listcount>0</b></a>
 <button class="burger" type="button" aria-label="Menu" data-burger><i></i><i></i></button>
 </div></header>
@@ -92,7 +99,7 @@ ${(pg.jsonLd ?? []).map((j) => `<script type="application/ld+json">${JSON.string
 <p class="small ft-pay">${esc(t.weAccept)}: ${[...new Set([...PAY_US, ...PAY_CA])].map((m) => esc(tk(t, `pay:${m}`))).join(" · ")}</p>
 <p class="small ft-tm">${esc(t.tmNote)}</p>
 <p class="small ft-copy">© ${new Date().getUTCFullYear()} ${SITE.company}. ${esc(t.rights)}</p></div></footer>
-${SITE.whatsapp ? `<a class="wa" href="https://wa.me/${SITE.whatsapp.replace(/\D/g, "")}" aria-label="${esc(t.whatsapp)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-2.9-1-4.9-3.9-5-4.1-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.6.3.1.2.1.7-.1 1.3Z"/></svg></a>` : ""}
+${SITE.whatsapp ? `<a class="wa" href="${waUrl(t)}" target="_blank" rel="noopener" aria-label="${esc(t.waChat)}">${WA_ICON}<span>${esc(t.waChat)}</span></a>` : ""}
 <script>window.__T=${JSON.stringify(clientT)};window.__L=${JSON.stringify(L)};window.__CUR=${JSON.stringify(t.cur)};window.__LOCALE=${JSON.stringify(t.locale)};${pg.scriptData ? `window.__D=${JSON.stringify(pg.scriptData).replace(/</g, "\\u003c")};` : ""}</script>
 <script src="/app.js?v=3" defer></script><script src="/motion.js?v=1" defer></script>
 </body></html>`;
