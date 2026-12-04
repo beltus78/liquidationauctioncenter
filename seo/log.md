@@ -6,6 +6,7 @@ Guides already published (don't repeat these topics):
 - buying-us-liquidation-pallets-from-canada — Canada: freight, customs broker, CUSMA, GST/HST, Interac
 - (2026-11-20 batch) lot profit/cost per unit, auction vs fixed price, tool return pallets, receiving freight/damage claims
 - how-to-stock-a-bin-store-liquidation-inventory — bin store stocking: bin-friendly goods, formats, restock-cycle sizing, pull-outs, storefront freight
+- liquidation-pallets-for-flea-market-vendors — flea market/swap meet booth stocking: what sells, lot sizes for a booth, weekend stock sizing, sorting, transport without a dock, market calendar
 
 ## 2026-11-20 — SEO onboarding
 - Added buyer guides: /en/guides and /en/guides/<slug> (English only; /fr/ and /es/ guide URLs 301 to /en/). Source: src/guides.ts. Article + BreadcrumbList JSON-LD, English-only hreflang, listed in sitemap-en.xml with lastmod.
@@ -63,3 +64,10 @@ Guides already published (don't repeat these topics):
 **Found & fixed:**
 - /lots used the homepage meta description in all three languages (duplicate of /) → new `lotsD` string in src/strings/{en,fr,es}.ts, used as the /lots intro and description (EN 153, FR 150, ES 157 chars).
 - The header currency switch (?cur=CAD/USD, a 302 that sets a cookie) was linked from every page → robots.txt now also has `Disallow: /*?cur=` (the link was already rel=nofollow).
+
+## 2026-12-04 — Fri guide: flea market vendors
+- New guide: /en/guides/liquidation-pallets-for-flea-market-vendors — "Liquidation Pallets for Flea Market Vendors: How to Stock a Booth That Sells" (seoTitle 62 chars, description 159). Keyword: "liquidation pallets for flea market vendors" (+ flea market inventory, swap meet inventory). ~1,220 words.
+- Search Console: SC not available via connector this run — topic from keyword research and the log's "next ideas".
+- Competitors/SERP: results are marketplace blog posts (state-by-state flea market pages, electronics-for-swap-meet posts) and generic "what to sell at a flea market" listicles. Gap covered: matching lot formats (case pack → gaylord → pallet) to a booth, sizing stock per market day, weekday sorting, receiving without a dock, market calendar, local sales-tax/market rules. No prices, no guaranteed contents. Not a Best Liquidation Center topic (B has how-to-buy, returns vs overstock, electronics, tools, clothing, toys, shoes, appliances, beauty).
+- Internal links (all 200 locally): /lots, /lots?type=casepack, /lot/phone-cases-accessories-gaylord, /lot/toy-gaylord-truck-mix, /lot/dollar-store-mixed-goods-pallet, /lot/small-electronics-gadgets-pallet, /shipping, /order-list?mode=quote + 3 guides. Listed on /en/guides and in sitemap-en.xml.
+- Next ideas: Amazon/online-return pallets explained, Quebec/French-language buying notes, Texas/Florida/Southeast regional freight guides, January returns season buying guide, starting a reselling side hustle with case packs.

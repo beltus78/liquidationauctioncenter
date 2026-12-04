@@ -487,6 +487,94 @@ Many owners also keep simple records per lot: date received, units sorted to bin
 
 Browse [all lots](/lots) by category and size, then add the ones that fit your store to a [quote request](/order-list?mode=quote). We'll confirm availability and the delivered total for your address before you pay — whether you're in the US or [Canada](/canada).`,
   },
+  {
+    slug: "liquidation-pallets-for-flea-market-vendors",
+    title: "Liquidation Pallets for Flea Market Vendors: How to Stock a Booth That Sells",
+    seoTitle: "Liquidation Pallets for Flea Market Vendors: Booth Stock Guide",
+    description: "How flea market and swap meet vendors can stock a booth with liquidation lots: what sells at weekend markets, which lot sizes fit, sorting, freight and timing.",
+    excerpt: "A weekend booth needs a steady supply of items shoppers can pick up, check and carry home. Here is how flea market and swap meet vendors can choose, size and prepare liquidation lots for their table.",
+    published: "2026-12-04",
+    body: `Flea markets and swap meets reward a particular kind of seller: someone who shows up every weekend with a full table, a mix that changes often and items shoppers can understand in a few seconds. Liquidation lots can supply that kind of stock in volume, but only if you buy with the booth in mind. A lot that suits an online seller or a warehouse store can be a poor fit for a ten-by-ten space and a pickup truck.
+
+This guide covers the buying side for weekend vendors: what tends to work on a market table, which lot sizes make sense, how to sort and prepare goods between markets, and how to plan around transport and the selling calendar.
+
+## What flea market shoppers look for
+
+Market shoppers are browsing, often with cash in hand and a limited amount of time. The items that move best usually share a few traits:
+
+- **Easy to understand at a glance.** Shoppers should know what an item is and what it does without a long explanation.
+- **Easy to carry home.** Most buyers are on foot. Small and medium items sell far more easily than bulky ones.
+- **Checkable on the spot.** People like to open a box, try a phone case on their phone or hold a tool in their hand before paying.
+- **Useful or giftable.** Everyday goods and small gifts sell all year; toys and gift items pick up before holidays.
+
+Categories that many vendors build around include phone accessories and small electronics, toys, household and kitchen goods, beauty and personal care, apparel, and tools. What works best depends on your market's crowd, so treat any list as a starting point and keep your own records.
+
+## Choosing the right lot size for a booth
+
+Weekend vendors usually work with less storage and less cash tied up than a store, which changes which formats make sense. Our guide to [case packs, gaylords, pallets and truckloads](/guides/liquidation-lot-sizes-case-pack-gaylord-pallet-truckload) compares them in detail; here is how they look from behind a market table.
+
+### Case packs: test a category first
+
+A case pack is a carton of similar items. It is the easiest way to test whether a product line sells at your market before committing to a larger lot. Because the items are alike, you can research what similar goods sell for and set one price for the whole group. Browse all [case pack lots](/lots?type=casepack) to see what is available.
+
+### Gaylords: variety for a busy table
+
+Gaylords are tall boxes packed loose with smaller goods, which is exactly the variety a market table needs. A lot such as our [phone cases and accessories gaylord](/lot/phone-cases-accessories-gaylord) or our [mixed toys gaylord](/lot/toy-gaylord-truck-mix) can supply many weekends of small, light items. Expect to spend time sorting, because contents are mixed by nature.
+
+### Pallets: once you know what sells
+
+Pallets lower the cost per unit, but they also bring more units than a single booth may sell quickly. They make sense once you have steady weekly sales or sell at more than one market. A mixed lot such as the [dollar-store mixed goods pallet](/lot/dollar-store-mixed-goods-pallet) or the [small electronics and gadgets pallet](/lot/small-electronics-gadgets-pallet) can stock several categories at once.
+
+Truckloads are usually too much for a single booth, although some vendors split one with other sellers. If you plan to do that, agree on how the load is divided before it arrives.
+
+## Work out how much stock a weekend needs
+
+Before ordering, estimate how many items you sell on a typical market day and how many market days one lot should cover. A simple approach:
+
+1. **Count what fills your table.** Note how many items it takes to make the booth look full without being cluttered.
+2. **Track what sells.** Record units sold per market day by category for a few weekends.
+3. **Allow for sorting losses.** Some items will be incomplete, damaged or better sold elsewhere. Use your own figures once you have them.
+4. **Match lot unit counts to your pace.** Each lot page shows an approximate unit count, so you can estimate how many weekends a lot will last.
+5. **Keep a reserve.** Having stock for at least one extra market day protects you if freight takes longer than planned.
+
+Our guide to [cost per unit and estimated retail value](/guides/liquidation-lot-profit-cost-per-unit-retail-value) shows how to compare your landed cost per unit with the prices your market will bear.
+
+## Sort and prepare between markets
+
+The work that makes a booth profitable happens during the week, not on market day. When a lot arrives, sort it into groups:
+
+- **Table stock** — the everyday items you will price and display.
+- **Higher-value pieces** — items worth noticeably more than your usual table price. Display them separately near you, or sell them online.
+- **Seasonal stock** — gift items, holiday décor or summer goods to hold for the right weekend.
+- **Unsellable items** — broken, incomplete or unsafe goods. Recycle or dispose of them properly.
+
+Test anything that plugs in or uses batteries, and bring a way to show buyers it works, such as a portable power station or fresh batteries where the market allows it. Clean items, add missing basics where you can, and group similar products together. Check anything that looks like it might be recalled against the CPSC in the US or Health Canada before putting it out.
+
+Liquidation merchandise is sold as described on each lot page. Contents and condition vary from lot to lot, so build sorting time into your week.
+
+## Transport, storage and receiving
+
+Many vendors don't have a loading dock. Plan for that before ordering a pallet:
+
+- **Liftgate delivery** lets the driver lower the pallet to the ground. You still need a pallet jack or enough hands to unload it.
+- **Breaking down on arrival** is common: unwrap the pallet where it lands and move the contents in boxes.
+- **Storage space** matters. A garage, storage unit or shared warehouse corner works if it stays dry.
+- **Gaylords** are tall and heavy when full. Check that your door, ramp or garage can take one.
+
+Standard shipping is free to the 48 contiguous US states. Our [shipping page](/shipping) explains liftgate delivery and how freight to Canada, Alaska, Hawaii and Puerto Rico is quoted, and our guide to [receiving liquidation freight](/guides/receiving-liquidation-freight-dock-liftgate-damage-claims) covers inspection and damage notes on delivery.
+
+## Plan around the market calendar
+
+Market sales follow the seasons. Outdoor markets slow down in cold or rainy months in many regions, while indoor markets and swap meets in warmer states may stay busy year-round. Many vendors stock up on toys and gift items ahead of the holidays, then turn to household goods and tax-refund season shopping early in the year. Order with enough lead time that the stock is sorted and priced before the weekend you want to sell it.
+
+Ask your market manager about any rules on what you can sell, and check your state or province's requirements for sales tax registration and reselling. Requirements differ from place to place, so confirm the details locally.
+
+## Start stocking your booth
+
+The best flea market inventory is the stock that suits your crowd, fits in your vehicle and can be sorted in the time you have between markets. Start small with a case pack or gaylord, track what sells, and scale up to pallets once you know your numbers.
+
+Browse our [liquidation lots](/lots) for US and Canadian delivery, or [request a quote](/order-list?mode=quote) for a mix of lots for your booth.`,
+  },
 ];
 
 export const GUIDE_BY = new Map(GUIDES.map((g) => [g.slug, g]));
