@@ -74,7 +74,7 @@ ${waBand(t)}
 <ul class="whys" data-stagger>${why.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ul></div>
 <div class="mosaic"><img data-reveal="zoom" src="/photos/warehouse-racks.webp" alt="" loading="lazy" width="720" height="960"><img data-reveal="right" src="/photos/tools-truck.webp" alt="" loading="lazy" width="720" height="960"></div></section>
 <section class="sec paper"><div class="wrap"><div class="sec-head"><h2 class="h-xl" data-split>${esc(t.shopBySource)}</h2></div>
-<div class="srcs" data-stagger>${srcs.map((s) => `<a href="${link(t.lang, `/lots?source=${s}`)}">${esc(tk(t, `src:${s}`))}<small>${countIn((l) => l.source === s)}</small></a>`).join("")}</div>
+<div class="srcs" data-stagger>${srcs.map((s) => `<a href="${link(t.lang, `/lots?source=${s}`)}" rel="nofollow">${esc(tk(t, `src:${s}`))}<small>${countIn((l) => l.source === s)}</small></a>`).join("")}</div>
 <p class="small muted">${esc(t.tmNote)}</p></div></section>
 <section class="wrap sec region"><div><h2 class="h-xl" data-split>${esc(t.regionTitle)}</h2><p class="lead muted">${esc(t.regionText)}</p>
 <p class="links"><a class="ul" href="${link(t.lang, "/usa")}">${esc(t.usPage)} →</a><a class="ul" href="${link(t.lang, "/canada")}">${esc(t.caPage)} →</a></p></div>
@@ -100,9 +100,18 @@ function applyFilters(f: Filters) {
 
 function listing(t: T, path: string, h1: string, intro: string, f: Filters, lockCat?: CatSlug, lockType?: string): Page {
   const items = applyFilters(f);
-  const q = (over: Partial<Filters>) => { const m = { ...f, ...over }; const s = new URLSearchParams(); for (const [k, v] of Object.entries(m)) if (v && !(lockCat && k === "cat")) s.set(k, v); const str = s.toString(); return `${link(t.lang, path)}${str ? `?${str}` : ""}`; };
+  const q = (over: Partial<Filters>) => { const m = { ...f, ...over }; const s = new URLSearchParams(); for (const [k, v] of Object.entries(m)) if (v && !(lockCat && k === "cat") && !(lockType && k === "type" && v === lockType)) s.set(k, v); const str = s.toString(); return `${link(t.lang, path)}${str ? `?${str}` : ""}`; };
+  // Filter links: only clean URLs (no params, a single ?type= on /lots, or /lots/<cat>) are followable;
+  // every other filter/sort combination is noindex, so its link is rel="nofollow" (and blocked in robots.txt).
+  const fl = (over: Partial<Filters>) => {
+    const m = { ...f, ...over };
+    const keys = (Object.keys(m) as (keyof Filters)[]).filter((k) => m[k] && !(lockCat && k === "cat") && !(lockType && k === "type" && m[k] === lockType));
+    if (path === "/lots" && keys.length === 1 && keys[0] === "cat") return `href="${link(t.lang, `/lots/${m.cat}`)}"`;
+    const clean = keys.length === 0 || (path === "/lots" && keys.length === 1 && keys[0] === "type");
+    return `href="${q(over)}"${clean ? "" : ' rel="nofollow"'}`;
+  };
   const group = (label: string, key: keyof Filters, values: readonly string[], prefix: string, count: (v: string) => number) =>
-    `<div class="fg"><p class="fg-h">${esc(label)}</p><a href="${q({ [key]: undefined })}"${!f[key] ? ' aria-current="true"' : ""}>${esc(t.filterAll)}</a>${values.filter((v) => count(v) > 0).map((v) => `<a href="${q({ [key]: v })}"${f[key] === v ? ' aria-current="true"' : ""}>${esc(tk(t, `${prefix}:${v}`))} <small>${count(v)}</small></a>`).join("")}</div>`;
+    `<div class="fg"><p class="fg-h">${esc(label)}</p><a ${fl({ [key]: undefined })}${!f[key] ? ' aria-current="true"' : ""}>${esc(t.filterAll)}</a>${values.filter((v) => count(v) > 0).map((v) => `<a ${fl({ [key]: v })}${f[key] === v ? ' aria-current="true"' : ""}>${esc(tk(t, `${prefix}:${v}`))} <small>${count(v)}</small></a>`).join("")}</div>`;
   const base = LOTS.filter((l) => !lockCat || l.cat === lockCat);
   const filtered = !!((f.type && f.type !== lockType) || f.source || f.cond || (!lockCat && f.cat) || f.sort);
   return {

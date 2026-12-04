@@ -34,16 +34,35 @@ const html = (body: string, lang: Lang, cur: Cur, status = 200) => new Response(
 });
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
 
+const SEC_HEADERS: Record<string, string> = {
+  "strict-transport-security": "max-age=31536000",
+  "x-content-type-options": "nosniff",
+  "x-frame-options": "SAMEORIGIN",
+  "referrer-policy": "strict-origin-when-cross-origin",
+};
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
+    // One 301 to the canonical https apex host (www and/or http). Local dev hosts are left alone.
+    const apex = new URL(SITE.url).hostname;
+    if ((url.hostname === `www.${apex}` || (url.hostname === apex && url.protocol === "http:"))) return Response.redirect(`https://${apex}${url.pathname}${url.search}`, 301);
     if (url.hostname.startsWith("www.")) { url.hostname = url.hostname.slice(4); return Response.redirect(url.toString(), 301); }
+    const res = await handle(req, env, url);
+    const out = new Response(res.body, res);
+    for (const [k, v] of Object.entries(SEC_HEADERS)) if (!out.headers.has(k)) out.headers.set(k, v);
+    return out;
+  },
+};
+
+async function handle(req: Request, env: Env, url: URL): Promise<Response> {
+  {
     const path = url.pathname;
     setVerify({ google: env.GOOGLE_SITE_VERIFICATION, bing: env.BING_SITE_VERIFICATION });
 
     if (path === "/api/order" && req.method === "POST") return order(req, env);
     if (path === "/api/contact" && req.method === "POST") return contactMsg(req, env);
-    if (path === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /*/order-list\nDisallow: /*/thanks\nDisallow: /*?cur=\nSitemap: ${SITE.url}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
+    if (path === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /*/order-list\nDisallow: /*/thanks\nDisallow: /*?cur=\nDisallow: /*?*sort=\nDisallow: /*?*source=\nDisallow: /*?*cond=\nDisallow: /*?*cat=\nDisallow: /*/lots?*&\nDisallow: /*/lots/*?*&\nDisallow: /*/truckloads?\nSitemap: ${SITE.url}/sitemap.xml\n`, { headers: { "content-type": "text/plain" } });
     if (path === "/feeds/google-us.xml") return googleFeed();
     if (path === "/sitemap.xml") return sitemapIndex();
     const sm = path.match(/^\/sitemap-([a-z]{2})\.xml$/);
@@ -81,8 +100,8 @@ export default {
     if (cf.country) res.headers.append("set-cookie", `cc=${cf.country === "CA" ? "CA" : "US"}; Path=/; Max-Age=86400; SameSite=Lax; Secure`);
     if (cf.regionCode && /^[A-Z0-9]{2,3}$/.test(cf.regionCode)) res.headers.append("set-cookie", `rc=${cf.regionCode}; Path=/; Max-Age=86400; SameSite=Lax; Secure`);
     return res;
-  },
-};
+  }
+}
 
 function route(t: T, sub: string, url: URL) {
   const s = sub.replace(/\/+$/, "") || "/";
