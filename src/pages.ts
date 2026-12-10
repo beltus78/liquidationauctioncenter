@@ -2,7 +2,7 @@ import { BY_SLUG, CAD_RATE, CATS, CA_PROV, CONDS, FEATURED, LOTS, MAX_PAY_DAYS, 
 import { ABOUT, FAQ, HOW, PRIVACY, RETURNS, SHIPPING, TERMS } from "./content";
 import { esc, link, shown, lotCard, lotName, lotTitle, price, unitWord, cpu, countIn, type Page, waBtn, waUrl, WA_ICON } from "./html";
 import { fill, money, num, tk, type T } from "./i18n";
-import { GUIDE_BY, guidesNewestFirst, renderMd } from "./guides";
+import { GUIDE_BY, guidesNewestFirst, provinceGuides, renderMd } from "./guides";
 
 const org = () => ({ "@context": "https://schema.org", "@type": "Organization", name: SITE.name, url: SITE.url, email: SITE.email, telephone: SITE.phone, logo: `${SITE.url}/favicon.svg`, areaServed: ["US", "CA"], address: { "@type": "PostalAddress", streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: SITE.region, postalCode: SITE.postal, addressCountry: SITE.country } });
 /** Meta description: cut at a word boundary, max 160 chars. */
@@ -268,7 +268,8 @@ export function region(t: T, which: "usa" | "canada"): Page {
     : { en: "Fixed-price liquidation pallets, gaylords and truckloads shipped by LTL freight to all 50 states, with dock pickup by appointment.", fr: "Palettes, gaylords et camions de liquidation à prix fixe expédiés en LTL dans les 50 États, avec enlèvement sur rendez-vous.", es: "Palés, gaylords y camiones de liquidación a precio fijo enviados por flete LTL a los 50 estados, con recogida en muelle con cita." }[t.lang];
   const ship = SHIPPING[t.lang].filter((_, i) => (isCa ? [0, 1, 3, 4] : [0, 1, 2, 4]).includes(i));
   const feat = LOTS.filter((l) => FEATURED.includes(l.slug)).slice(0, 4);
-  return textPage(t, `/${which}`, h1, intro, secs(ship) + `<p><a class="btn btn-brass" href="${link(t.lang, "/lots")}">${esc(t.ctaBrowse)} →</a></p>`, [], helpAside(t) + `<div class="wrap grid grid-in">${feat.map((l) => lotCard(t, l)).join("")}</div>`);
+  const byProv = isCa ? `<h2>${esc({ en: "Guides by province", fr: "Guides par province (en anglais)", es: "Guías por provincia (en inglés)" }[t.lang])}</h2><ul>${provinceGuides().map((g) => `<li><a href="/en/guides/${g.slug}">${esc(g.title.split(":")[0]!)}</a></li>`).join("")}</ul>` : "";
+  return textPage(t, `/${which}`, h1, intro, secs(ship) + byProv + `<p><a class="btn btn-brass" href="${link(t.lang, "/lots")}">${esc(t.ctaBrowse)} →</a></p>`, [], helpAside(t) + `<div class="wrap grid grid-in">${feat.map((l) => lotCard(t, l)).join("")}</div>`);
 }
 
 export function contact(t: T): Page {
@@ -301,7 +302,7 @@ export function guides(t: T): Page {
     description: "Practical guides for resellers buying liquidation pallets, gaylords and truckloads in the USA and Canada: lot sizes, condition, freight, customs and payment.",
     jsonLd: [org(), crumbs(t, [["Home", "/"], ["Guides", "/guides"]]), { "@context": "https://schema.org", "@type": "CollectionPage", name: "Liquidation buying guides", url: SITE.url + "/en/guides", hasPart: list.map((g) => ({ "@type": "Article", headline: g.title, url: `${SITE.url}/en/guides/${g.slug}`, datePublished: g.published })) }],
     body: `<section class="wrap page-head"><p class="kicker">Buyer guides</p><h1 class="h-xl" data-split>Liquidation buying guides</h1><p class="lead muted">Straight answers for resellers buying liquidation lots in the USA and Canada — from choosing a lot size to freight, customs and payment.</p></section>
-<section class="wrap prose-wrap"><div class="prose guide-list">${list.map((g) => `<article class="guide-item"><p class="small muted">${fmtDate(g.updated ?? g.published)}</p><h2 class="h-md"><a href="/en/guides/${g.slug}">${esc(g.title)}</a></h2><p>${esc(g.excerpt)}</p><p><a class="ul" href="/en/guides/${g.slug}">Read the guide →</a></p></article>`).join("")}</div>${helpAside(t)}</section>`,
+<section class="wrap prose-wrap"><div class="prose guide-list">${list.map((g) => `<article class="guide-item"><p class="small muted">${fmtDate(g.updated ?? g.published)}</p><h2 class="h-md"><a href="/en/guides/${g.slug}">${esc(g.title)}</a></h2><p>${esc(g.excerpt)}</p><p><a class="ul" href="/en/guides/${g.slug}">Read the guide →</a></p></article>`).join("")}<h2 class="h-md" id="by-province">Buying lots by province</h2><p>Freight routes from the US, provincial sales tax and local resale channels for each part of Canada.</p><ul>${provinceGuides().map((g) => `<li><a href="/en/guides/${g.slug}">${esc(g.title.split(":")[0]!)}</a></li>`).join("")}</ul></div>${helpAside(t)}</section>`,
   };
 }
 export function guide(t: T, slug: string): Page | null {

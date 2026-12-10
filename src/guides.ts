@@ -7,6 +7,8 @@
 // Every internal link must point to a page that exists (see src/index.ts route()).
 // Never write prices, guaranteed contents/condition, invented statistics or reviews.
 
+import { PROVINCE_GUIDES } from "./province-guides";
+
 export type Guide = {
   slug: string;
   title: string; // H1
@@ -15,6 +17,8 @@ export type Guide = {
   excerpt: string; // 1–2 sentences for the guides index
   published: string; // YYYY-MM-DD
   updated?: string; // YYYY-MM-DD
+  /** "province" = Canadian location guide, listed separately on /en/guides. */
+  region?: "province";
   body: string;
 };
 
@@ -577,8 +581,12 @@ Browse our [liquidation lots](/lots) for US and Canadian delivery, or [request a
   },
 ];
 
+GUIDES.push(...PROVINCE_GUIDES);
+
+export const provinceGuides = () => PROVINCE_GUIDES;
 export const GUIDE_BY = new Map(GUIDES.map((g) => [g.slug, g]));
-export const guidesNewestFirst = () => GUIDES.slice().sort((a, b) => b.published.localeCompare(a.published) || a.title.localeCompare(b.title));
+/** Topic guides only; province guides are listed via `provinceGuides()`. */
+export const guidesNewestFirst = () => GUIDES.filter((g) => !g.region).sort((a, b) => b.published.localeCompare(a.published) || a.title.localeCompare(b.title));
 
 const esc = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
