@@ -3,7 +3,7 @@ import { googleFeed } from "./feed";
 import { BY_SLUG, CATS, CA_PROV, LOTS, MAX_PAY_DAYS, SITE, US_STATES, allowedPay, toCur, type Cur, type PayMethod } from "./catalog";
 import { LANGS, detectLang, isLang, money, strings, tk, type Lang, type T } from "./i18n";
 import { esc, layout, link, setVerify } from "./html";
-import { GUIDES } from "./guides";
+import { GUIDES, guideFr } from "./guides";
 import { PAY_DETAILS } from "./payments";
 import * as P from "./pages";
 
@@ -89,8 +89,8 @@ async function handle(req: Request, env: Env, url: URL): Promise<Response> {
     const old = path.match(/^\/[a-z]{2}\/lot\/([a-z0-9-]+)\/?$/);
     const moved = old ? (RENAMED as Record<string, string>)[old[1]!] : undefined;
     if (moved) return Response.redirect(new URL(`/${lang}/lot/${moved}`, url).toString(), 301);
-    // Guides exist in English only.
-    if (lang !== "en" && rest[0] === "guides") return Response.redirect(new URL(`/en/${rest.join("/")}`, url).toString(), 301);
+    // Guides exist in English; a few also in French (GUIDES_FR). Everything else redirects to English.
+    if (lang !== "en" && rest[0] === "guides" && !(lang === "fr" && rest.length === 2 && guideFr(rest[1]!.replace(/\/$/, "")))) return Response.redirect(new URL(`/en/${rest.join("/")}`, url).toString(), 301);
     const cc = cookieOf(req, "cur");
     const cur: Cur = cc === "USD" || cc === "CAD" ? cc : cf.country === "CA" ? "CAD" : "USD";
     const t = strings(lang, cur);
@@ -126,7 +126,7 @@ function route(t: T, sub: string, url: URL) {
   let m;
   if ((m = s.match(/^\/lots\/([a-z]+)$/))) return P.category(t, m[1]!, url);
   if ((m = s.match(/^\/lot\/([a-z0-9-]+)$/))) return P.lot(t, m[1]!);
-  if ((m = s.match(/^\/guides\/([a-z0-9-]+)$/)) && t.lang === "en") return P.guide(t, m[1]!);
+  if ((m = s.match(/^\/guides\/([a-z0-9-]+)$/)) && (t.lang === "en" || (t.lang === "fr" && guideFr(m[1]!)))) return P.guide(t, m[1]!);
   return null;
 }
 
@@ -135,11 +135,14 @@ const PATHS = () => ["/", "/lots", "/truckloads", "/how-it-works", "/shipping", 
   ...CATS.map((c) => `/lots/${c}`), ...LOTS.map((l) => `/lot/${l.slug}`)];
 const xml = (body: string) => new Response(`<?xml version="1.0" encoding="UTF-8"?>${body}`, { headers: { "content-type": "application/xml", "cache-control": "public, max-age=3600" } });
 const sitemapIndex = () => xml(`<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${LANGS.map((l) => `<sitemap><loc>${SITE.url}/sitemap-${l}.xml</loc></sitemap>`).join("")}</sitemapindex>`);
-const sitemap = (lang: Lang) => xml(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${PATHS().map((p) => `<url><loc>${SITE.url}${link(lang, p)}</loc>${LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE.url}${link(l, p)}"/>`).join("")}<xhtml:link rel="alternate" hreflang="x-default" href="${SITE.url}${link("en", p)}"/></url>`).join("")}${lang === "en" ? guideUrls() : ""}</urlset>`);
+const sitemap = (lang: Lang) => xml(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${PATHS().map((p) => `<url><loc>${SITE.url}${link(lang, p)}</loc>${LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE.url}${link(l, p)}"/>`).join("")}<xhtml:link rel="alternate" hreflang="x-default" href="${SITE.url}${link("en", p)}"/></url>`).join("")}${lang === "en" ? guideUrls() : lang === "fr" ? frGuideUrls() : ""}</urlset>`);
 
 // Guides are English only: no alternates, lastmod = published/updated date.
 const guideUrls = () => [`<url><loc>${SITE.url}/en/guides</loc><lastmod>${GUIDES.map((g) => g.updated ?? g.published).sort().at(-1)}</lastmod></url>`,
-  ...GUIDES.map((g) => `<url><loc>${SITE.url}/en/guides/${g.slug}</loc><lastmod>${g.updated ?? g.published}</lastmod></url>`)].join("");
+  ...GUIDES.map((g) => `<url><loc>${SITE.url}/en/guides/${g.slug}</loc><lastmod>${g.updated ?? g.published}</lastmod>${guideFr(g.slug) ? guideAlts(g.slug) : ""}</url>`)].join("");
+// Guides that also exist in French: listed in sitemap-fr with en/fr alternates.
+const guideAlts = (slug: string) => `<xhtml:link rel="alternate" hreflang="en" href="${SITE.url}/en/guides/${slug}"/><xhtml:link rel="alternate" hreflang="fr" href="${SITE.url}/fr/guides/${slug}"/><xhtml:link rel="alternate" hreflang="x-default" href="${SITE.url}/en/guides/${slug}"/>`;
+const frGuideUrls = () => GUIDES.filter((g) => guideFr(g.slug)).map((g) => `<url><loc>${SITE.url}/fr/guides/${g.slug}</loc><lastmod>${g.updated ?? g.published}</lastmod>${guideAlts(g.slug)}</url>`).join("");
 
 // ---------- forms ----------
 class UserError extends Error {}

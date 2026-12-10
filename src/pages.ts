@@ -2,7 +2,7 @@ import { BY_SLUG, CAD_RATE, CATS, CA_PROV, CONDS, FEATURED, LOTS, MAX_PAY_DAYS, 
 import { ABOUT, FAQ, HOW, PRIVACY, RETURNS, SHIPPING, TERMS } from "./content";
 import { esc, link, shown, lotCard, lotName, lotTitle, price, unitWord, cpu, countIn, type Page, waBtn, waUrl, WA_ICON } from "./html";
 import { fill, money, num, tk, type T } from "./i18n";
-import { GUIDE_BY, guidesNewestFirst, provinceGuides, renderMd } from "./guides";
+import { GUIDES, GUIDE_BY, guideFr, guidesNewestFirst, provinceGuides, renderMd } from "./guides";
 
 const org = () => ({ "@context": "https://schema.org", "@type": "Organization", name: SITE.name, url: SITE.url, email: SITE.email, telephone: SITE.phone, logo: `${SITE.url}/favicon.svg`, areaServed: ["US", "CA"], address: { "@type": "PostalAddress", streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: SITE.region, postalCode: SITE.postal, addressCountry: SITE.country } });
 /** Meta description: cut at a word boundary, max 160 chars. */
@@ -268,7 +268,7 @@ export function region(t: T, which: "usa" | "canada"): Page {
     : { en: "Fixed-price liquidation pallets, gaylords and truckloads shipped by LTL freight to all 50 states, with dock pickup by appointment.", fr: "Palettes, gaylords et camions de liquidation à prix fixe expédiés en LTL dans les 50 États, avec enlèvement sur rendez-vous.", es: "Palés, gaylords y camiones de liquidación a precio fijo enviados por flete LTL a los 50 estados, con recogida en muelle con cita." }[t.lang];
   const ship = SHIPPING[t.lang].filter((_, i) => (isCa ? [0, 1, 3, 4] : [0, 1, 2, 4]).includes(i));
   const feat = LOTS.filter((l) => FEATURED.includes(l.slug)).slice(0, 4);
-  const byProv = isCa ? `<h2>${esc({ en: "Guides by province", fr: "Guides par province (en anglais)", es: "Guías por provincia (en inglés)" }[t.lang])}</h2><ul>${provinceGuides().map((g) => `<li><a href="/en/guides/${g.slug}">${esc(g.title.split(":")[0]!)}</a></li>`).join("")}</ul>` : "";
+  const byProv = isCa ? `<h2>${esc({ en: "Guides by province", fr: "Guides par province", es: "Guías por provincia (en inglés)" }[t.lang])}</h2><ul>${provinceGuides().map((g) => { const fr = t.lang === "fr" ? guideFr(g.slug) : undefined; return `<li><a href="/${fr ? "fr" : "en"}/guides/${g.slug}"${fr ? "" : ' hreflang="en"'}>${esc((fr ? fr.title : g.title).split(/ ?:/)[0]!)}</a>${t.lang === "fr" && !fr ? " (en anglais)" : ""}</li>`; }).join("")}</ul>` : "";
   return textPage(t, `/${which}`, h1, intro, secs(ship) + byProv + `<p><a class="btn btn-brass" href="${link(t.lang, "/lots")}">${esc(t.ctaBrowse)} →</a></p>`, [], helpAside(t) + `<div class="wrap grid grid-in">${feat.map((l) => lotCard(t, l)).join("")}</div>`);
 }
 
@@ -308,15 +308,21 @@ export function guides(t: T): Page {
 export function guide(t: T, slug: string): Page | null {
   const g = GUIDE_BY.get(slug);
   if (!g) return null;
-  const url = `${SITE.url}/en/guides/${g.slug}`;
-  const more = guidesNewestFirst().filter((x) => x.slug !== g.slug).slice(0, 3);
+  const fr = guideFr(g.slug);
+  const L = t.lang === "fr" && fr ? "fr" : "en";
+  const c = L === "fr" ? { ...g, ...fr! } : g;
+  const url = `${SITE.url}/${L}/guides/${g.slug}`;
+  const more = L === "fr"
+    ? GUIDES.filter((x) => x.slug !== g.slug && guideFr(x.slug)).map((x) => ({ slug: x.slug, title: guideFr(x.slug)!.title }))
+    : guidesNewestFirst().filter((x) => x.slug !== g.slug).slice(0, 3);
+  const kicker = L === "fr" ? `<a class="ul" href="/fr/canada">Canada</a> · Guide d'achat` : `<a class="ul" href="/en/guides">Buyer guides</a> · ${fmtDate(g.updated ?? g.published)}`;
   return {
-    t, path: `/guides/${g.slug}`, alts: ["en"], ogType: "article", rawTitle: !!g.seoTitle, title: g.seoTitle ?? g.title, description: g.description,
+    t, path: `/guides/${g.slug}`, alts: fr ? ["en", "fr"] : ["en"], ogType: "article", rawTitle: !!c.seoTitle, title: c.seoTitle ?? c.title, description: c.description,
     jsonLd: [
-      { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, datePublished: g.published, dateModified: g.updated ?? g.published, inLanguage: "en", mainEntityOfPage: url, image: `${SITE.url}/og-default.jpg`, author: { "@type": "Organization", name: SITE.name, url: SITE.url }, publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: `${SITE.url}/favicon.svg` } } },
-      crumbs(t, [["Home", "/"], ["Guides", "/guides"], [g.title, `/guides/${g.slug}`]]),
+      { "@context": "https://schema.org", "@type": "Article", headline: c.title, description: c.description, datePublished: g.published, dateModified: g.updated ?? g.published, inLanguage: L, mainEntityOfPage: url, image: `${SITE.url}/og-default.jpg`, author: { "@type": "Organization", name: SITE.name, url: SITE.url }, publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: `${SITE.url}/favicon.svg` } } },
+      L === "fr" ? crumbs(t, [["Accueil", "/"], ["Canada", "/canada"], [c.title, `/guides/${g.slug}`]]) : crumbs(t, [["Home", "/"], ["Guides", "/guides"], [c.title, `/guides/${g.slug}`]]),
     ],
-    body: `<section class="wrap page-head"><p class="kicker"><a class="ul" href="/en/guides">Buyer guides</a> · ${fmtDate(g.updated ?? g.published)}</p><h1 class="h-xl" data-split>${esc(g.title)}</h1><p class="lead muted">${esc(g.excerpt)}</p></section>
-<section class="wrap prose-wrap"><div class="prose guide">${renderMd(g.body, (p) => link("en", p))}${more.length ? `<h2 class="h-md">More guides</h2><ul>${more.map((x) => `<li><a href="/en/guides/${x.slug}">${esc(x.title)}</a></li>`).join("")}</ul>` : ""}</div>${helpAside(t)}</section>`,
+    body: `<section class="wrap page-head"><p class="kicker">${kicker}</p><h1 class="h-xl" data-split>${esc(c.title)}</h1><p class="lead muted">${esc(c.excerpt)}</p></section>
+<section class="wrap prose-wrap"><div class="prose guide">${renderMd(c.body, (p) => link(L, p))}${more.length ? `<h2 class="h-md">${L === "fr" ? "Autres guides" : "More guides"}</h2><ul>${more.map((x) => `<li><a href="/${L}/guides/${x.slug}">${esc(x.title)}</a></li>`).join("")}</ul>` : ""}</div>${helpAside(t)}</section>`,
   };
 }

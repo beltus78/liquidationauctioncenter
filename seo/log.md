@@ -87,3 +87,9 @@ Guides already published (don't repeat these topics):
 - /en/guides: province guides listed in a separate "Buying lots by province" block (kept out of the newest-guides list); /canada (EN/FR/ES) links to all 11. sitemap-en gets 11 new URLs.
 - Competitors on "liquidation pallets <province/city>": B-Stock location pages, Kijiji listings, BBB/closo directories, Direct Liquidation's Canada returns post. None cover border crossing + provincial tax + labelling per province.
 - Checks: `npm run check` OK; local wrangler dev: all 11 pages 200, titles ≤65 and unique, descriptions 120–160, no "$"/percent figures, no bidding wording, every internal link 200.
+
+## 2026-12-10 — French Quebec and New Brunswick guides (owner decision)
+- Beltus chose French versions for the Quebec and New Brunswick province guides. New `src/guides-fr.ts`; served at /fr/guides/buying-liquidation-lots-quebec and /fr/guides/buying-liquidation-lots-new-brunswick (same slug as English). Other /fr|/es guide URLs still 301 to English as before.
+- Guide page now renders FR content when present: html lang fr-CA, canonical /fr/…, hreflang en/fr/x-default on both language versions, inLanguage fr, FR breadcrumbs (Accueil › Canada). sitemap-fr lists the 2 FR guides; sitemap-en adds fr alternates for them. /fr/canada links to the FR versions and marks the others "(en anglais)".
+- Content: written in Quebec French (soumission, courriel style), covers Lacolle/Stanstead, TPS/TVQ via Revenu Québec, OQLF labelling; NB covers Woodstock/St. Stephen, TVH, bilingual selling. No prices, no rates, no bidding wording. Official links checked (Revenu Québec FR, ARC FR).
+- Checks: `npm run check` OK; local wrangler dev: both FR pages 200 (~780 words QC), all internal links 200, hreflang/canonical correct, redirects unchanged for other guides.

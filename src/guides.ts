@@ -8,6 +8,10 @@
 // Never write prices, guaranteed contents/condition, invented statistics or reviews.
 
 import { PROVINCE_GUIDES } from "./province-guides";
+import { GUIDES_FR } from "./guides-fr";
+
+/** French version of a guide, if one exists (served at /fr/guides/<slug>). */
+export const guideFr = (slug: string) => GUIDES_FR[slug];
 
 export type Guide = {
   slug: string;
