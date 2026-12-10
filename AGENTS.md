@@ -11,7 +11,7 @@
 
 ## SEO (automated tasks run on this repo)
 - Deploys from `main` (Cloudflare Workers Builds). There is no `cloudflare` branch here.
-- Buyer guides: `src/guides.ts` (format notes at the top). English only, at `/en/guides/<slug>`. Internal links in guide bodies are written without the language prefix. New guides: append to `GUIDES` with `published: "YYYY-MM-DD"`.
+- Buyer guides: `src/guides.ts` (format notes at the top). English at `/en/guides/<slug>`; a few also have French versions in `src/guides-fr.ts` at `/fr/guides/<same slug>` (other /fr and /es guide URLs 301 to English). Province guides: `src/province-guides.ts`. Internal links in guide bodies are written without the language prefix. New guides: append to `GUIDES` with `published: "YYYY-MM-DD"`.
 - Real internal URLs (prefix /en, /fr or /es): `/`, `/lots`, `/lots/<cat>` (cats in `src/catalog.ts` CATS), `/lots?type=casepack|gaylord|pallet|truckload`, `/lot/<slug>` (slugs in `src/data-lots.json`), `/truckloads`, `/how-it-works`, `/shipping`, `/returns`, `/faq`, `/about`, `/contact`, `/usa`, `/canada`, `/order-list?mode=quote`, `/guides`.
 - Sitemaps: `/sitemap.xml` → `/sitemap-{en,fr,es}.xml` (guides only in `sitemap-en.xml`). Filtered listing views are noindex on purpose.
 - Log every SEO change in `seo/log.md`. IndexNow key: `56798b12585e43048e92d02c341c7e41` (file in `public/`).
