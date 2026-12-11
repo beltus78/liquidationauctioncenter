@@ -101,7 +101,7 @@ ${SITE.whatsapp ? `<a class="hd-wa" href="${waUrl(t)}" target="_blank" rel="noop
 <p class="small ft-copy">© ${new Date().getUTCFullYear()} ${SITE.company}. ${esc(t.rights)}</p></div></footer>
 ${SITE.whatsapp ? `<a class="wa" href="${waUrl(t)}" target="_blank" rel="noopener" aria-label="${esc(t.waChat)}">${WA_ICON}<span>${esc(t.waChat)}</span></a>` : ""}
 <script>window.__T=${JSON.stringify(clientT)};window.__L=${JSON.stringify(L)};window.__CUR=${JSON.stringify(t.cur)};window.__LOCALE=${JSON.stringify(t.locale)};${pg.scriptData ? `window.__D=${JSON.stringify(pg.scriptData).replace(/</g, "\\u003c")};` : ""}</script>
-<script src="/app.js?v=3" defer></script><script src="/motion.js?v=1" defer></script>
+<script src="/app.js?v=4" defer></script><script src="/motion.js?v=1" defer></script>
 </body></html>`;
 }
 
