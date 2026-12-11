@@ -583,6 +583,91 @@ The best flea market inventory is the stock that suits your crowd, fits in your 
 
 Browse our [liquidation lots](/lots) for US and Canadian delivery, or [request a quote](/order-list?mode=quote) for a mix of lots for your booth.`,
   },
+  {
+    slug: "buying-used-iphones-in-bulk-reseller-checks",
+    title: "Buying Used iPhones in Bulk: What Resellers Should Check in a Phone Lot",
+    seoTitle: "Buying Used iPhones in Bulk: Reseller Checks for Phone Lots",
+    description: "Buying used iPhones in bulk to resell? Check IMEI status, activation lock, carrier lock, battery health and grade before you list a single phone from a lot.",
+    excerpt: "Phone lots can move fast, but only clean, unlocked and honestly graded units are easy to resell. Here is what to check on every iPhone in a bulk lot, from IMEI status to battery health.",
+    published: "2026-12-11",
+    body: `Smartphones are one of the most searched liquidation categories, and for good reason: they are small, easy to ship and in steady demand on resale marketplaces. They are also the category where one overlooked detail can turn a sellable phone into a paperweight. A phone that is still tied to someone's account, reported lost or locked to a carrier is much harder to sell than one that is clean and unlocked.
+
+This guide covers the buying and checking side of **used iPhones in bulk**: what kinds of phone lots exist, the checks to run on every unit, how to grade and prepare phones for resale, and how US and Canadian buyers can plan a first order. If you arrived here looking for a phone auction, note that "Auction" is only part of our name: every lot on this site has a fixed price, with no bidding. Our guide to [auctions vs fixed-price lots](/guides/liquidation-auction-vs-fixed-price-lots) explains the difference.
+
+## The three kinds of phone lots
+
+Phone lots usually fall into one of three groups, and each needs a different plan:
+
+- **New overstock.** Sealed phones from surplus inventory. These need the least work, but sealed stock still has to be matched to the right buyers (storage size, color, US or Canadian model).
+- **Customer returns.** Phones sent back to a retailer or carrier. Some are close to new, others show screen wear, battery wear or missing accessories. Every unit needs to be opened, powered on and checked.
+- **Mixed generations.** A blend of older and newer models, often from returns or trade-in streams. These suit sellers who can grade, repair small issues and price each model separately.
+
+Because phones are small and valuable, they are mostly sold as [case packs](/lots?type=casepack) rather than full pallets. That keeps the unit count manageable for a first order. Browse the [phones and tablets category](/lots/phones) to see the current case packs, such as [mixed-generation smartphones](/lot/iphone-mixed-generations-case-pack) from returns or [sealed flagship smartphones](/lot/iphone-16-pro-max-case-pack) from overstock. Each lot page describes what that lot contains; contents and condition vary from lot to lot.
+
+## Check 1: IMEI and blacklist status
+
+Every phone has an IMEI number, shown under Settings > General > About, on the SIM tray of many models and on the original box. Carriers share lists of phones reported lost or stolen, and a blacklisted phone may not connect to cellular networks.
+
+- In the US, the wireless industry's **Stolen Phone Checker** lets you look up an IMEI.
+- In Canada, **Device Check Canada**, run by the national telecom association, does the same for Canadian networks.
+- Many resellers also use a paid device-history service that reports blacklist, carrier and warranty status together, which saves time on a large lot.
+
+Write the IMEI of each unit on your intake sheet. It becomes the phone's identity through testing, listing and sale, and buyers increasingly ask for it before they pay.
+
+## Check 2: Activation Lock and accounts
+
+Activation Lock is the feature that ties an iPhone to the owner's Apple Account through Find My. A phone that is still locked will ask for the previous owner's credentials after a reset, and it cannot be set up by a new user without them.
+
+To check, power the phone on and go through setup. If it reaches the home screen and Settings shows no account signed in, it is clear. If it shows an "iPhone Locked to Owner" screen, set the unit aside: only the previous owner, or the original seller with proof of purchase, can remove the lock. Never list a locked phone as working. Some buyers want locked units for parts, but they must be clearly described as such.
+
+## Check 3: Carrier lock
+
+A carrier-locked phone works only with one network until the carrier releases it. Unlocked phones are easier to sell to a wider audience, and in Canada phones sold since the end of 2017 are required to be unlocked.
+
+On an iPhone, Settings > General > About shows "Carrier Lock: No SIM restrictions" when the phone is unlocked. Test with a SIM card from a different carrier if you have one. Note the lock status on your intake sheet and in your listing title.
+
+## Check 4: Battery health and parts history
+
+Battery wear is one of the most common issues in returned and used phones. Settings > Battery > Battery Health shows the maximum capacity and whether the battery supports peak performance. Many marketplaces and buyers expect you to state this number.
+
+On recent iOS versions, Settings > General > About also shows **Parts and Service History**. A message about an unknown part means a screen, battery or camera was replaced with a non-genuine or unverified part. That does not always make a phone unsellable, but it must be disclosed and it changes the price you can ask.
+
+## Check 5: Physical condition and function
+
+Run the same short test on every phone so grades stay consistent:
+
+1. Screen: dead pixels, burn-in, touch response in every corner, cracks on the glass and the back.
+2. Cameras: front and rear, photo and video, focus and flash.
+3. Audio: speaker, earpiece and microphone (record a voice memo and play it back).
+4. Buttons and switches, including the side button and volume keys.
+5. Face ID or Touch ID enrollment.
+6. Charging port, wireless charging if supported, Wi-Fi, Bluetooth and a test call.
+
+Then grade each unit with a simple scale (for example A for like-new, B for light wear, C for heavy wear, and "for parts"). Describe grades in plain words on your listings so buyers know exactly what you mean.
+
+## Prepare phones for resale
+
+- **Erase every phone** (Settings > General > Transfer or Reset iPhone > Erase All Content and Settings) even if it looks empty, and confirm it boots to the hello screen.
+- **Clean and photograph** each phone with its own photos of the real unit, front and back.
+- **Group units** by model, storage, color, grade and lock status. Buyers search exactly that way.
+- **Bundle accessories** from an [accessories gaylord](/lot/phone-cases-accessories-gaylord) with cases, screen protectors and cables to make listings stand out.
+
+Timing matters too. Phone values often move when new models are announced each year, so plan to sell older models steadily rather than holding them for months.
+
+## Work out your numbers before you order
+
+Before you buy, list the models in the lot, estimate a realistic resale range for each grade from recent sold listings, and set aside an allowance for units that need repair or sell only for parts. Our guide to [cost per unit and retail value](/guides/liquidation-lot-profit-cost-per-unit-retail-value) shows how to turn a lot price into a landed cost per phone. Check your state or province's rules on reselling used phones and sales tax registration as well; some places have extra record-keeping rules for secondhand electronics.
+
+## Buying phone lots from Canada
+
+Phone case packs are compact, so they are a practical way for Canadian resellers to start with US lots. Plan for customs clearance, GST/HST and any provincial sales tax, and pick a payment method in CAD or USD. Our [guide to buying US liquidation lots from Canada](/guides/buying-us-liquidation-pallets-from-canada) covers brokers and taxes, and the [Canada page](/canada) explains delivery to every province.
+
+## Start with one case pack
+
+The safest way into phones is one case pack, a written checklist and a spreadsheet with one row per IMEI. Once you know how long testing takes and how your grades sell, you can add more lots with confidence.
+
+Browse our [liquidation lots](/lots), or [request a quote](/order-list?mode=quote) for phone case packs delivered anywhere in the US or Canada.`,
+  },
 ];
 
 GUIDES.push(...PROVINCE_GUIDES);
