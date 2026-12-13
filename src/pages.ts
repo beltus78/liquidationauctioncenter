@@ -133,10 +133,18 @@ ${items.length ? `<div class="grid">${items.map((l, i) => lotCard(t, l, i < 6)).
 }
 
 export const lots = (t: T, url: URL) => { const f = pickFilters(url); return listing(t, "/lots", f.cat ? tk(t, `cat:${f.cat}`) : t.allLots, f.cat ? tk(t, `catD:${f.cat}`) : t.lotsD, f); };
+// <title> for category pages where Search Console shows what buyers actually type (h1 stays the short category name).
+const CAT_TITLE: Partial<Record<T["lang"], Partial<Record<CatSlug, string>>>> = {
+  en: { phones: "Bulk iPhone & Phone Lots", electronics: "Electronics Pallets & Gaming Lots" },
+  fr: { phones: "Lots de téléphones et iPhone", tools: "Lots d'outils de liquidation" },
+  es: { phones: "Lotes de celulares y iPhone", appliances: "Lotes de electrodomésticos", tools: "Lotes de herramientas eléctricas" },
+};
 export function category(t: T, slug: string, url: URL): Page | null {
   if (!(CATS as readonly string[]).includes(slug)) return null;
   const c = slug as CatSlug;
-  return listing(t, `/lots/${c}`, tk(t, `cat:${c}`), tk(t, `catD:${c}`), { ...pickFilters(url), cat: c }, c);
+  const pg = listing(t, `/lots/${c}`, tk(t, `cat:${c}`), tk(t, `catD:${c}`), { ...pickFilters(url), cat: c }, c);
+  const st = CAT_TITLE[t.lang]?.[c];
+  return st ? { ...pg, title: st } : pg;
 }
 export const truckloads = (t: T, url: URL) => listing(t, "/truckloads", t.sizeTruckload, t.sizeTruckloadD, { ...pickFilters(url), type: "truckload" }, undefined, "truckload");
 
