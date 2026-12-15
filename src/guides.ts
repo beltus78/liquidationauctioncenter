@@ -590,6 +590,7 @@ Browse our [liquidation lots](/lots) for US and Canadian delivery, or [request a
     description: "Buying used iPhones in bulk to resell? Check IMEI status, activation lock, carrier lock, battery health and grade before you list a single phone from a lot.",
     excerpt: "Phone lots can move fast, but only clean, unlocked and honestly graded units are easy to resell. Here is what to check on every iPhone in a bulk lot, from IMEI status to battery health.",
     published: "2026-12-11",
+    updated: "2026-12-15",
     body: `Smartphones are one of the most searched liquidation categories, and for good reason: they are small, easy to ship and in steady demand on resale marketplaces. They are also the category where one overlooked detail can turn a sellable phone into a paperweight. A phone that is still tied to someone's account, reported lost or locked to a carrier is much harder to sell than one that is clean and unlocked.
 
 This guide covers the buying and checking side of **used iPhones in bulk**: what kinds of phone lots exist, the checks to run on every unit, how to grade and prepare phones for resale, and how US and Canadian buyers can plan a first order. If you arrived here looking for a phone auction, note that "Auction" is only part of our name: every lot on this site has a fixed price, with no bidding. Our guide to [auctions vs fixed-price lots](/guides/liquidation-auction-vs-fixed-price-lots) explains the difference.
@@ -644,6 +645,24 @@ Run the same short test on every phone so grades stay consistent:
 6. Charging port, wireless charging if supported, Wi-Fi, Bluetooth and a test call.
 
 Then grade each unit with a simple scale (for example A for like-new, B for light wear, C for heavy wear, and "for parts"). Describe grades in plain words on your listings so buyers know exactly what you mean.
+
+Grading words are not standardised. Some sellers use A to C, others run down to D or E for heavy wear and parts-only units, and the same letter can mean different things on two marketplaces. The words around the grade matter too: **refurbished** should mean a phone was actually repaired and tested, **pre-owned** or **used** means it had a previous owner, and **open box** usually means a return in near-new condition. Use the term that matches what you did to the phone, not the one that sounds best.
+
+## US and Canada intake checklist (one row per phone)
+
+Keep one spreadsheet row per unit and fill in every column before a phone is listed. A phone with any "no" in the first four columns goes to a separate pile for parts or further work.
+
+- **IMEI / blacklist:** Stolen Phone Checker (or a paid device-history report) in the US; Device Check Canada for Canadian networks. Record "clean" or "reported".
+- **Activation Lock / iCloud:** phone finishes setup and Settings shows no Apple Account signed in. Record "clear" or "locked to owner".
+- **Carrier lock:** Settings > General > About shows "No SIM restrictions". In the US, note the carrier if it is locked; in Canada, phones sold since the end of 2017 should already be unlocked, so a locked unit is worth a closer look.
+- **MDM / supervision:** if setup shows "Remote Management", the phone is enrolled in a company's device management and cannot be sold as a normal consumer phone until it is released.
+- **Battery health:** maximum capacity percentage and any service message.
+- **Parts and Service History:** "genuine" or the part flagged as unknown.
+- **Function test result** and **grade**, plus storage, color and model number.
+
+The model number (Settings > General > About) also tells you which region a phone was made for, which matters for buyers who want a US or Canadian model.
+
+To see the phone lots currently available, with their lot formats and condition notes, go back to the [phones category](/lots/phones).
 
 ## Prepare phones for resale
 

@@ -3,6 +3,7 @@ import { ABOUT, FAQ, HOW, PRIVACY, RETURNS, SHIPPING, TERMS } from "./content";
 import { esc, link, shown, lotCard, lotName, lotTitle, price, unitWord, cpu, countIn, type Page, waBtn, waUrl, WA_ICON } from "./html";
 import { fill, money, num, tk, type T } from "./i18n";
 import { GUIDES, GUIDE_BY, guideFr, guidesNewestFirst, provinceGuides, renderMd } from "./guides";
+import { CAT_COPY } from "./cat-copy";
 
 const org = () => ({ "@context": "https://schema.org", "@type": "Organization", name: SITE.name, url: SITE.url, email: SITE.email, telephone: SITE.phone, logo: `${SITE.url}/favicon.svg`, areaServed: ["US", "CA"], address: { "@type": "PostalAddress", streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: SITE.region, postalCode: SITE.postal, addressCountry: SITE.country } });
 /** Meta description: cut at a word boundary, max 160 chars. */
@@ -144,7 +145,17 @@ export function category(t: T, slug: string, url: URL): Page | null {
   const c = slug as CatSlug;
   const pg = listing(t, `/lots/${c}`, tk(t, `cat:${c}`), tk(t, `catD:${c}`), { ...pickFilters(url), cat: c }, c);
   const st = CAT_TITLE[t.lang]?.[c];
-  return st ? { ...pg, title: st } : pg;
+  const out = st ? { ...pg, title: st } : pg;
+  const cc = CAT_COPY[c]?.[t.lang];
+  if (!cc) return out;
+  // Buying notes + FAQ below the grid (paths starting with /en/ link English-only guides as-is).
+  const href = (p: string) => (p.startsWith("/en/") ? p : link(t.lang, p));
+  return {
+    ...out,
+    description: cc.description ?? out.description,
+    jsonLd: [...(out.jsonLd ?? []), ...(out.noindex ? [] : [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: cc.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }])],
+    body: out.body + `\n<section class="wrap prose-wrap cat-copy"><div class="prose guide"><h2 class="h-md">${esc(cc.heading)}</h2>${renderMd(cc.body, href)}<h2 class="h-md">${esc(cc.faqHeading)}</h2>${cc.faq.map(([q, a]) => `<details class="qa"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>${helpAside(t)}</section>`,
+  };
 }
 export const truckloads = (t: T, url: URL) => listing(t, "/truckloads", t.sizeTruckload, t.sizeTruckloadD, { ...pickFilters(url), type: "truckload" }, undefined, "truckload");
 
