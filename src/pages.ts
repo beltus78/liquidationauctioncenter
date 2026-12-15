@@ -1,4 +1,4 @@
-import { BY_SLUG, CAD_RATE, CATS, CA_PROV, CONDS, FEATURED, LOTS, MAX_PAY_DAYS, PAY_CA, PAY_US, SITE, SOURCES, TYPES, US_STATES, WIRE_ONLY_OVER_USD, toCur, type CatSlug, type Lot } from "./catalog";
+import { BY_SLUG, CAD_RATE, CATS, CA_PROV, CONDS, FEATURED, LOTS, MAX_PAY_DAYS, PAY_CA, PAY_US, SITE, SOURCES, TYPES, US_STATES, WIRE_ONLY_OVER_USD, isPriced, toCur, type CatSlug, type Lot } from "./catalog";
 import { ABOUT, FAQ, HOW, PRIVACY, RETURNS, SHIPPING, TERMS } from "./content";
 import { esc, link, shown, lotCard, lotName, lotTitle, price, unitWord, cpu, countIn, type Page, waBtn, waUrl, WA_ICON } from "./html";
 import { fill, money, num, tk, type T } from "./i18n";
@@ -93,9 +93,11 @@ function pickFilters(url: URL): Filters {
 }
 function applyFilters(f: Filters) {
   let r = LOTS.filter((l) => (!f.cat || l.cat === f.cat) && (!f.type || l.type === f.type) && (!f.source || l.source === f.source) && (!f.cond || l.cond === f.cond));
-  if (f.sort === "asc") r = r.slice().sort((a, b) => a.price - b.price);
-  if (f.sort === "desc") r = r.slice().sort((a, b) => b.price - a.price);
-  if (f.sort === "cpu") r = r.slice().sort((a, b) => cpu(a) - cpu(b));
+  // Price-on-request lots sort after priced ones.
+  const pv = (l: Lot, dir: number) => (isPriced(l) ? l.price * dir : Infinity);
+  if (f.sort === "asc") r = r.slice().sort((a, b) => pv(a, 1) - pv(b, 1));
+  if (f.sort === "desc") r = r.slice().sort((a, b) => pv(a, -1) - pv(b, -1));
+  if (f.sort === "cpu") r = r.slice().sort((a, b) => (isPriced(a) ? cpu(a) : Infinity) - (isPriced(b) ? cpu(b) : Infinity));
   return r;
 }
 
@@ -166,6 +168,11 @@ function lotDescription(t: T, l: Lot) {
   const type = tk(t, `type:${l.type}`).toLowerCase();
   const cond = tk(t, `cond:${l.cond}`).toLowerCase();
   const srcName = tk(t, `src:${l.source}`);
+  if (l.units === null) return {
+    en: `${t.lot} ${l.no} is a ${type} (${cond}, ${srcName}), sourced to order. Loads like this usually include ${list}.`,
+    fr: `Le ${t.lot.toLowerCase()} ${l.no} est un ${type} (${cond}, ${srcName}) obtenu sur commande. Ce type de chargement comprend généralement ${list}.`,
+    es: `El ${t.lot.toLowerCase()} ${l.no} es un ${type} (${cond}, ${srcName}) que conseguimos por encargo. Este tipo de carga suele incluir ${list}.`,
+  }[t.lang];
   const u = `${num(l.units, t)} ${unitWord(t, l)}`;
   const p = {
     en: `${t.lot} ${l.no} is a ${type} of roughly ${u} (${cond}, ${srcName}). Loads like this usually include ${list}.`,
@@ -181,6 +188,7 @@ export function lot(t: T, slug: string): Page | null {
   const related = LOTS.filter((x) => x.slug !== l.slug && (x.cat === l.cat)).slice(0, 4);
   const more = related.length < 4 ? related.concat(LOTS.filter((x) => x.slug !== l.slug && x.cat !== l.cat && x.type === l.type).slice(0, 4 - related.length)) : related;
   const title = lotTitle(t, l);
+  if (!isPriced(l)) return quoteLot(t, l, title, more);
   const desc = `${lotDescription(t, l)} ${t.from} ${price(t, l.price)}.`;
   const usdPrice = l.price;
   return {
@@ -208,16 +216,40 @@ export function lot(t: T, slug: string): Page | null {
   };
 }
 
+/** Lot page for a sourced-to-order lot: price on request, quote button only, no Product markup (no offer to show). */
+function quoteLot(t: T, l: Lot, title: string, more: Lot[]): Page {
+  const quoteUrl = `${link(t.lang, "/order-list")}?add=${l.slug}&amp;mode=quote`;
+  const about = l.about?.[t.lang];
+  return {
+    t, path: `/lot/${l.slug}`, title, rawTitle: title.length > 36, description: clip(l.meta?.[t.lang] ?? lotDescription(t, l)), image: `${SITE.url}${l.img}-md.webp`,
+    jsonLd: [org(), crumbs(t, [[t.navLots, "/lots"], [tk(t, `cat:${l.cat}`), `/lots/${l.cat}`], [`${t.lot} ${l.no}`, `/lot/${l.slug}`]])],
+    body: `<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="${link(t.lang, "/lots")}">${esc(t.navLots)}</a> / <a href="${link(t.lang, `/lots/${l.cat}`)}">${esc(tk(t, `cat:${l.cat}`))}</a> / <span>${esc(t.lot)} ${l.no}</span></nav>
+<section class="wrap pdp">
+<div class="pdp-media"><figure class="pdp-img"><img src="${l.img}-md.webp" alt="${esc(title)}" width="960" height="720" fetchpriority="high"><span class="tag tag-lg">${esc(t.lot)} ${l.no}</span></figure></div>
+<div class="pdp-info"><p class="kicker">${esc(tk(t, `src:${l.source}`))} · ${esc(tk(t, `type:${l.type}`))} · ${esc(tk(t, `cat:${l.cat}`))}</p>
+<h1 class="h-lg">${esc(title)}</h1>
+<div class="pdp-price pdp-q"><p><b>${esc(t.priceOnRequest)}</b></p><p class="small muted">${esc(t.quoteOnlyNote)}</p></div>
+<dl class="pdp-stats"><div><dt>${esc(t.units)}</dt><dd>${esc(t.unitsVary)}</dd></div><div><dt>${esc(t.condition)}</dt><dd>${esc(tk(t, `cond:${l.cond}`))}</dd></div><div><dt>${esc(t.source)}</dt><dd>${esc(tk(t, `src:${l.source}`))}</dd></div><div><dt>${esc(t.lotSize)}</dt><dd>${esc(tk(t, `type:${l.type}`))}</dd></div></dl>
+<div class="pdp-buy"><a class="btn btn-brass" href="${quoteUrl}">${esc(t.quoteThis)}</a>${waBtn(t, t.waShort)}</div>
+<p class="small muted">${esc(t.manifestNote)}</p></div></section>
+<section class="wrap pdp-more">
+<div><h2 class="h-md">${esc(t.insideLot)}</h2>${about ? `<p>${esc(about)}</p>` : ""}<p>${esc(lotDescription(t, l))}</p><ul class="ticks">${l.items[t.lang].map((x) => `<li>${esc(x[0]!.toUpperCase() + x.slice(1))}</li>`).join("")}</ul></div>
+<div><h2 class="h-md">${esc(t.lotNotes)}</h2><p>${esc(l.note[t.lang])}</p><p class="cond-box"><b>${esc(tk(t, `cond:${l.cond}`))}</b> — ${esc(tk(t, `condD:${l.cond}`))}</p><p class="small muted">${esc(t.quoteAsk)}</p><p><a class="btn btn-forest" href="${quoteUrl}">${esc(t.quoteThis)} →</a></p></div></section>
+<section class="wrap sec"><div class="sec-head"><h2 class="h-xl">${esc(t.related)}</h2></div><div class="grid">${more.map((x) => lotCard(t, x)).join("")}</div></section>`,
+  };
+}
+
 // ---------- order list / checkout ----------
 export function orderList(t: T): Page {
   const opts = (codes: readonly string[]) => codes.map((c) => `<option value="${c}">${c}</option>`).join("");
   const today = new Date().toISOString().slice(0, 10);
   const max = new Date(Date.now() + MAX_PAY_DAYS * 864e5).toISOString().slice(0, 10);
+  // p/u are null for price-on-request lots: app.js shows "price on request" and only allows a quote.
   const lotsData = Object.fromEntries(LOTS.map((l) => [l.slug, { no: l.no, n: lotName(t, l), p: l.price, img: `${l.img}-sm.webp`, u: l.units, uw: unitWord(t, l), url: link(t.lang, `/lot/${l.slug}`) }]));
   const payNames = Object.fromEntries([...PAY_US, ...PAY_CA].map((p) => [p, tk(t, `pay:${p}`)]));
   return {
     t, path: "/order-list", title: t.listTitle, description: t.listTitle, noindex: true,
-    scriptData: { lots: lotsData, pay: { US: PAY_US, CA: PAY_CA }, payNames, wireOver: WIRE_ONLY_OVER_USD, rate: CAD_RATE, wireLimit: money(toCur(WIRE_ONLY_OVER_USD, t.cur), t), regions: { US: US_STATES, CA: CA_PROV }, labels: { region: t.region, regionCa: t.regionCa, zip: t.zip, postal: t.postal, taxId: t.taxId, taxIdCa: t.taxIdCa, submitOrder: t.submitOrder, submitQuote: t.submitQuote } },
+    scriptData: { lots: lotsData, pay: { US: PAY_US, CA: PAY_CA }, payNames, wireOver: WIRE_ONLY_OVER_USD, rate: CAD_RATE, wireLimit: money(toCur(WIRE_ONLY_OVER_USD, t.cur), t), regions: { US: US_STATES, CA: CA_PROV }, labels: { priceOnRequest: t.priceOnRequest, quoteOnlyList: t.quoteOnlyList, region: t.region, regionCa: t.regionCa, zip: t.zip, postal: t.postal, taxId: t.taxId, taxIdCa: t.taxIdCa, submitOrder: t.submitOrder, submitQuote: t.submitQuote } },
     body: `<section class="wrap page-head"><h1 class="h-xl">${esc(t.listTitle)}</h1></section>
 <section class="wrap checkout">
 <div class="co-list"><div data-list></div><p class="empty" data-empty hidden>${esc(t.listEmpty)} <a class="ul" href="${link(t.lang, "/lots")}">${esc(t.listEmptyCta)} →</a></p>

@@ -3,7 +3,7 @@
 // Lots that Google often flags as counterfeit or restricted when sold below retail (sealed phones,
 // consoles, designer fragrance, branded sneakers, trading cards, satellite kits, mystery lots) stay
 // on the website but are left out of the feed.
-import { LOTS, SITE, type Lot } from "./catalog";
+import { LOTS, SITE, isPriced, type PricedLot } from "./catalog";
 
 export const FEED_EXCLUDE = new Set([1011, 1012, 1013, 1019, 1022, 1023, 1024, 1025, 1026, 1040, 1043, 1044, 1045, 1053, 1055, 1075]);
 
@@ -16,7 +16,7 @@ const COND_W: Record<string, string> = { returns: "customer returns", overstock:
 
 const x = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-function desc(l: Lot) {
+function desc(l: PricedLot) {
   const items = l.items.en;
   const list = items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
   const unit = l.unit === "pallets" ? "pallets" : "units";
@@ -26,7 +26,8 @@ function desc(l: Lot) {
 }
 
 export function googleFeed(): Response {
-  const items = LOTS.filter((l) => !FEED_EXCLUDE.has(l.no)).map((l) => {
+  // Price-on-request lots (price null) are never in the feed.
+  const items = LOTS.filter(isPriced).filter((l) => !FEED_EXCLUDE.has(l.no)).map((l) => {
     const imgs = Array.from({ length: l.gallery }, (_, i) => `${SITE.url}${l.img}-g${i + 1}-md.webp`).slice(0, 10);
     // Overstock and shelf pulls are unused stock; returns and mixed loads are sold as used.
     const cond = l.cond === "overstock" || l.cond === "shelfpulls" ? "new" : "used";

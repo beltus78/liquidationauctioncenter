@@ -34,6 +34,7 @@ export const GUIDES: Guide[] = [
     description: "Case packs, gaylords, pallets and truckloads compared: unit counts, freight, storage and risk, so resellers can pick the right liquidation lot size.",
     excerpt: "The same merchandise can be bought four ways. Here is how unit count, freight, storage space and risk change as lots get bigger — and which size suits which kind of reseller.",
     published: "2026-11-20",
+    updated: "2026-12-15",
     body: `Most liquidation buyers start by choosing a category — tools, electronics, toys — and only later realise that the **size of the lot** matters just as much. The same returned power tools can arrive as a small carton, a tall gaylord box, a wrapped pallet or a full trailer. Each format changes what you pay per unit, what freight costs, how much room you need and how much risk you carry.
 
 This guide walks through the four lot sizes we sell and who each one fits best.
@@ -67,7 +68,7 @@ What to weigh:
 - Contents are mixed by nature, so expect variety in brands, sizes and condition.
 - A gaylord ships as one pallet space, which keeps freight predictable.
 
-Browse current [gaylord lots](/lots?type=gaylord) to see typical unit counts.
+Browse current [gaylord lots](/lots?type=gaylord) to see typical unit counts, or ask for an [unsorted online-returns gaylord](/lot/online-returns-gaylord).
 
 ## Pallets: the reseller workhorse
 
@@ -412,6 +413,7 @@ If you're unsure which delivery type fits your address, tell us when you [reques
     description: "How to stock a bin store with liquidation lots: which categories suit bins, how much to order per restock cycle, sorting before drop day and planning freight.",
     excerpt: "A bin store lives or dies on fresh product every restock day. This guide covers which lots work in bins, how to size orders to your weekly cycle and what to pull out before items hit the floor.",
     published: "2026-11-24",
+    updated: "2026-12-15",
     body: `A bin store sells on one promise: every restock day, the bins are full of things nobody has picked through yet. Shoppers come back because the mix changes, not because any single item is special. That makes buying inventory the hardest part of running one. Order too little and the floor looks picked over by mid-week. Order the wrong kind of lot and you fill bins with items that are too big, too fragile or too valuable to sell at a flat bin price.
 
 This guide is about the buying side: which liquidation formats and categories suit bins, how to size orders to your cycle, and what to sort out before anything reaches the floor.
@@ -432,8 +434,8 @@ Bulky goods like furniture, large appliances or ride-on toys are not bin stock, 
 Most bin stores buy one of three formats:
 
 - **Mixed general merchandise pallets.** Online-return and big-box pallets carry the kind of variety bins need. Browse the [general merchandise lots](/lots/general) to see how the mix is described — for example our [online-return mixed merchandise pallet](/lot/mixed-general-merchandise-pallet).
-- **Gaylords.** Tall boxes packed loose with smaller items — toys, accessories, cosmetics, apparel — are close to bin-ready, though they still need sorting. See all [gaylord lots](/lots?type=gaylord), such as the [returned toys and games gaylords](/lot/toy-bins-watermelon-gaylords).
-- **Truckloads.** Once a store has steady weekly sales, a full trailer usually lowers the cost per unit and keeps a backlog on hand for several restocks. Our [truckload page](/truckloads) explains how full loads are put together.
+- **Gaylords.** Tall boxes packed loose with smaller items — toys, accessories, cosmetics, apparel — are close to bin-ready, though they still need sorting. See all [gaylord lots](/lots?type=gaylord), such as the [returned toys and games gaylords](/lot/toy-bins-watermelon-gaylords). For bins specifically, ask about our [bin store restock gaylords](/lot/bin-store-restock-gaylord) and [unsorted online-return gaylords](/lot/online-returns-gaylord), which we source to order.
+- **Truckloads.** Once a store has steady weekly sales, a full trailer usually lowers the cost per unit and keeps a backlog on hand for several restocks. Our [truckload page](/truckloads) explains how full loads are put together, and the [online returns truckload](/lot/online-returns-truckload) is the usual starting point for bin stores.
 
 If you're not sure how these formats compare on unit count, storage and freight, our guide to [case packs, gaylords, pallets and truckloads](/guides/liquidation-lot-sizes-case-pack-gaylord-pallet-truckload) walks through the trade-offs.
 

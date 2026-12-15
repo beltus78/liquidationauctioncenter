@@ -18,10 +18,15 @@ export const SITE = {
 
 export type Lang3 = { en: string; fr: string; es: string };
 export type Lot = {
-  no: number; slug: string; cat: CatSlug; type: LotType; source: string; cond: Cond; units: number; unit: string;
-  price: number; retail: number; img: string; own_photo: boolean; /** Extra photos: /lots/{slug}-g1..gN-{sm,md}.webp */ gallery: number;
+  no: number; slug: string; cat: CatSlug; type: LotType; source: string; cond: Cond; /** null = varies (quote-only lots) */ units: number | null; unit: string;
+  /** null = sourced to order, "price on request" (quote only: never orderable or in the feed). */
+  price: number | null; retail: number | null; img: string; own_photo: boolean; /** Extra photos: /lots/{slug}-g1..gN-{sm,md}.webp */ gallery: number;
   name: Lang3; title: Lang3; items: { en: string[]; fr: string[]; es: string[] }; note: Lang3;
+  /** Optional longer description and meta description (quote-only lots). */ about?: Lang3; meta?: Lang3;
 };
+/** Priced, orderable lot. */
+export type PricedLot = Lot & { price: number; retail: number; units: number };
+export const isPriced = (l: Lot): l is PricedLot => l.price !== null && l.retail !== null && l.units !== null;
 
 export const CATS = ["tools", "electronics", "phones", "appliances", "toys", "apparel", "beauty", "home", "grocery", "general"] as const;
 export type CatSlug = (typeof CATS)[number];

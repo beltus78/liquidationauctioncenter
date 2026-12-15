@@ -26,9 +26,9 @@ export const CAT_COPY: Partial<Record<CatSlug, Partial<Record<Lang, CatCopy>>>> 
 
 ### Lot formats for phones
 
-- **Case packs** are the usual format for phones: a carton of one model line or a mix of generations. They are compact, easy to store and a sensible first order. See all [case packs](/lots?type=casepack).
+- **Case packs** are the usual format for phones: a carton of one model line or a mix of generations. They are compact, easy to store and a sensible first order. See all [case packs](/lots?type=casepack). Android buyers can also ask for [Galaxy smartphone case packs](/lot/galaxy-smartphones-case-pack), [tablets](/lot/tablets-mixed-case-pack) and [smartwatches and fitness trackers](/lot/smartwatch-fitness-tracker-case-pack), which we source to order.
 - **Gaylords** suit lower-value, high-count goods such as cases, chargers and cables, like the [phone accessories gaylord](/lot/phone-cases-accessories-gaylord).
-- **Pallets** appear for mixed tablets and laptops, such as the [iPad and MacBook pallet](/lot/ipad-macbook-mixed-pallet).
+- **Pallets** appear for mixed tablets and laptops, such as the [iPad and MacBook pallet](/lot/ipad-macbook-mixed-pallet), and for volume buyers of [mixed-brand Android phones](/lot/unlocked-android-phones-pallet).
 
 ### Condition and grading terms, explained
 
@@ -60,9 +60,9 @@ Our full checklist is in the guide to [buying used iPhones in bulk](${GUIDE_IPHO
 
 ### Formats de lots pour les téléphones
 
-- **Les caisses (case packs)** sont le format habituel : un carton d'une même gamme ou de générations mixtes, compact et facile à entreposer. Voir toutes les [caisses](/lots?type=casepack).
+- **Les caisses (case packs)** sont le format habituel : un carton d'une même gamme ou de générations mixtes, compact et facile à entreposer. Voir toutes les [caisses](/lots?type=casepack). Pour Android, demandez aussi nos lots sur commande de [téléphones Galaxy](/lot/galaxy-smartphones-case-pack), de [tablettes](/lot/tablets-mixed-case-pack) et de [montres intelligentes](/lot/smartwatch-fitness-tracker-case-pack).
 - **Les gaylords** conviennent aux accessoires nombreux et moins chers (étuis, chargeurs, câbles), comme le [gaylord d'accessoires de téléphone](/lot/phone-cases-accessories-gaylord).
-- **Les palettes** servent surtout aux tablettes et portables mixtes, comme la [palette iPad et MacBook](/lot/ipad-macbook-mixed-pallet).
+- **Les palettes** servent surtout aux tablettes et portables mixtes, comme la [palette iPad et MacBook](/lot/ipad-macbook-mixed-pallet), et aux acheteurs en volume de [téléphones Android multimarques](/lot/unlocked-android-phones-pallet).
 
 ### Les mentions d'état et les grades
 
@@ -94,9 +94,9 @@ La liste complète se trouve dans notre guide [Buying used iPhones in bulk](${GU
 
 ### Formatos de lote para celulares
 
-- **Las cajas (case packs)** son el formato habitual: un cartón de una misma línea o de generaciones mixtas, compacto y fácil de guardar. Ver todas las [cajas](/lots?type=casepack).
+- **Las cajas (case packs)** son el formato habitual: un cartón de una misma línea o de generaciones mixtas, compacto y fácil de guardar. Ver todas las [cajas](/lots?type=casepack). Para Android también conseguimos por encargo [celulares Galaxy](/lot/galaxy-smartphones-case-pack), [tabletas](/lot/tablets-mixed-case-pack) y [relojes inteligentes](/lot/smartwatch-fitness-tracker-case-pack).
 - **Los gaylords** sirven para accesorios de alto volumen (fundas, cargadores, cables), como el [gaylord de accesorios para celular](/lot/phone-cases-accessories-gaylord).
-- **Los palés** se usan sobre todo para tabletas y laptops mixtas, como el [palé de iPad y MacBook](/lot/ipad-macbook-mixed-pallet).
+- **Los palés** se usan sobre todo para tabletas y laptops mixtas, como el [palé de iPad y MacBook](/lot/ipad-macbook-mixed-pallet), y para compradores por volumen de [celulares Android de marcas surtidas](/lot/unlocked-android-phones-pallet).
 
 ### Condición y grados, explicados
 

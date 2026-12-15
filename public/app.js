@@ -90,17 +90,20 @@
 
     var sumEl = $("[data-sum]"), emptyEl = $("[data-empty]"), subEl = $("[data-subtotal]");
     var countrySel = $("[data-country]"), regionSel = $("[data-region]"), paySel = $("[data-pay]"), wireNote = $("[data-wirenote]");
-    var subtotal = 0;
+    var subtotal = 0, quoteOnly = false;
+    var POR = (D.labels && D.labels.priceOnRequest) || "Price on request";
     function render() {
       var c = get(), slugs = Object.keys(c).filter(function (s) { return D.lots[s]; });
-      subtotal = 0;
+      subtotal = 0; quoteOnly = false;
       listEl.innerHTML = slugs.map(function (s) {
-        var l = D.lots[s], q = c[s]; subtotal += l.p * q;
-        return '<div class="line"><a href="' + l.url + '"><img src="' + l.img + '" alt="" width="72" height="54"></a><div><a href="' + l.url + '"><b>' + esc(l.n) + '</b></a><br><span class="small muted">' + (T.lot || "Lot") + " " + l.no + " · ~" + l.u.toLocaleString(LOC) + " " + esc(l.uw) + " · " + money(l.p) +
-          '</span></div><input type="number" min="1" max="20" value="' + q + '" data-q="' + s + '" aria-label="Qty"><div class="line-r"><b>' + money(l.p * q) + '</b><button type="button" class="x" data-rm="' + s + '" aria-label="' + esc(T.remove || "Remove") + '">×</button></div></div>';
+        var l = D.lots[s], q = c[s], priced = l.p !== null && l.p !== undefined;
+        if (priced) subtotal += l.p * q; else quoteOnly = true;
+        return '<div class="line"><a href="' + l.url + '"><img src="' + l.img + '" alt="" width="72" height="54"></a><div><a href="' + l.url + '"><b>' + esc(l.n) + '</b></a><br><span class="small muted">' + (T.lot || "Lot") + " " + l.no + (priced ? " · ~" + l.u.toLocaleString(LOC) + " " + esc(l.uw) + " · " + money(l.p) : " · " + esc(POR)) +
+          '</span></div><input type="number" min="1" max="20" value="' + q + '" data-q="' + s + '" aria-label="Qty"><div class="line-r"><b>' + (priced ? money(l.p * q) : esc(POR)) + '</b><button type="button" class="x" data-rm="' + s + '" aria-label="' + esc(T.remove || "Remove") + '">×</button></div></div>';
       }).join("");
       emptyEl.hidden = slugs.length > 0; sumEl.hidden = !slugs.length; form.hidden = !slugs.length;
-      subEl.textContent = money(subtotal);
+      subEl.textContent = money(subtotal) + (quoteOnly ? " + " + POR : "");
+      quoteMode();
       payments(); count();
     }
     function regions() {
@@ -117,6 +120,16 @@
       paySel.innerHTML = list.map(function (p) { return '<option value="' + p + '">' + esc(D.payNames[p]) + "</option>"; }).join("");
       if (list.indexOf(keep) >= 0) paySel.value = keep;
       wireNote.hidden = !over; if (over) wireNote.textContent = (T.wireOnly || "").replace("{limit}", D.wireLimit);
+    }
+    // A list with a price-on-request lot can only be sent as a quote.
+    var qNote;
+    function quoteMode() {
+      var orderR = $('input[name="mode"][value="order"]', form);
+      if (!orderR) return;
+      orderR.disabled = quoteOnly;
+      if (quoteOnly && form.mode.value !== "quote") { form.mode.value = "quote"; if (typeof modeLabel === "function") modeLabel(); }
+      if (!qNote) { qNote = document.createElement("p"); qNote.className = "small note"; orderR.closest("fieldset").appendChild(qNote); }
+      qNote.textContent = (D.labels && D.labels.quoteOnlyList) || ""; qNote.hidden = !quoteOnly;
     }
     function modeLabel() { $("[data-submit]").textContent = form.mode.value === "quote" ? D.labels.submitQuote : D.labels.submitOrder; }
 

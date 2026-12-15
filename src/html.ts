@@ -1,4 +1,4 @@
-import { CATS, LOTS, PAY_CA, PAY_US, SITE, TYPES, toCur, type Lot } from "./catalog";
+import { CATS, LOTS, PAY_CA, PAY_US, SITE, TYPES, isPriced, toCur, type Lot, type PricedLot } from "./catalog";
 import { LANGS, LANG_NAMES, fill, money, num, tk, type Lang, type T } from "./i18n";
 
 // Google Ads (account 770-919-2011): tag + conversion labels
@@ -32,11 +32,12 @@ export const LOGO = `<span class="logo">${MARK}<span class="logo-t"><b>Liquidati
 export const lotTitle = (t: T, l: Lot) => l.title[t.lang];
 export const lotName = (t: T, l: Lot) => l.name[t.lang];
 export const unitWord = (t: T, l: Lot) => tk(t, `u:${l.unit}`);
-export const cpu = (l: Lot) => l.price / l.units;
+export const cpu = (l: PricedLot) => l.price / l.units;
 export const price = (t: T, usd: number, dec = false) => money(toCur(usd, t.cur), t, dec);
 
 /** Catalog card used in every listing. */
 export function lotCard(t: T, l: Lot, eager = false) {
+  if (!isPriced(l)) return quoteCard(t, l, eager);
   return `<article class="card" data-lot data-cat="${l.cat}" data-type="${l.type}" data-src="${l.source}" data-cond="${l.cond}" data-price="${l.price}" data-cpu="${cpu(l).toFixed(3)}" data-no="${l.no}" data-q="${esc((l.name.en + " " + l.name[t.lang] + " " + tk(t, `src:${l.source}`) + " " + l.no).toLowerCase())}">
 <a class="card-img" href="${link(t.lang, `/lot/${l.slug}`)}"><img src="${l.img}-sm.webp" alt="${esc(lotTitle(t, l))}" width="480" height="360"${eager ? "" : ' loading="lazy"'} decoding="async"><span class="tag">${esc(t.lot)} ${l.no}</span><span class="chip c-${l.cond}">${esc(tk(t, `cond:${l.cond}`))}</span></a>
 <div class="card-b"><p class="card-k">${esc(tk(t, `src:${l.source}`))} · ${esc(tk(t, `type:${l.type}`))}</p>
@@ -45,7 +46,24 @@ export function lotCard(t: T, l: Lot, eager = false) {
 <div class="card-f"><p class="card-p"><span>${esc(t.from)}</span> <b>${price(t, l.price)}</b></p><button class="add" type="button" data-add="${l.slug}" aria-label="${esc(t.addToList)}: ${esc(lotName(t, l))}">+ <span>${esc(t.addToList)}</span></button></div></div></article>`;
 }
 
-const fitTitle = (s: string) => (s.length <= 65 ? s : s.slice(0, 66).replace(/\s+\S*$/, "").replace(/[\s—–|,:-]+$/, ""));
+/** Card for a sourced-to-order lot: no price, no order button — the button opens the quote form with this lot. */
+function quoteCard(t: T, l: Lot, eager: boolean) {
+  return `<article class="card card-quote" data-lot data-cat="${l.cat}" data-type="${l.type}" data-src="${l.source}" data-cond="${l.cond}" data-no="${l.no}" data-q="${esc((l.name.en + " " + l.name[t.lang] + " " + tk(t, `src:${l.source}`) + " " + l.no).toLowerCase())}">
+<a class="card-img" href="${link(t.lang, `/lot/${l.slug}`)}"><img src="${l.img}-sm.webp" alt="${esc(lotTitle(t, l))}" width="480" height="360"${eager ? "" : ' loading="lazy"'} decoding="async"><span class="tag">${esc(t.lot)} ${l.no}</span><span class="chip c-${l.cond}">${esc(tk(t, `cond:${l.cond}`))}</span></a>
+<div class="card-b"><p class="card-k">${esc(tk(t, `src:${l.source}`))} · ${esc(tk(t, `type:${l.type}`))}</p>
+<h3 class="card-h"><a href="${link(t.lang, `/lot/${l.slug}`)}">${esc(lotName(t, l))}</a></h3>
+<dl class="stats"><div><dt>${esc(t.units)}</dt><dd>${esc(t.unitsVary)}</dd></div><div><dt>${esc(t.condition)}</dt><dd>${esc(tk(t, `cond:${l.cond}`))}</dd></div><div><dt>${esc(t.lotSize)}</dt><dd>${esc(tk(t, `type:${l.type}`))}</dd></div></dl>
+<div class="card-f"><p class="card-p"><b>${esc(t.priceOnRequest)}</b></p><a class="add" href="${link(t.lang, "/order-list")}?add=${l.slug}&amp;mode=quote" aria-label="${esc(t.quoteThis)}: ${esc(lotName(t, l))}"><span>${esc(t.quoteThis)}</span></a></div></div></article>`;
+}
+
+// Over 65 chars: cut at the last ", " or " — " (keeps whole phrases, e.g. no dangling "devoluciones de"), else at a word boundary.
+const fitTitle = (s: string) => {
+  if (s.length <= 65) return s;
+  const head = s.slice(0, 66);
+  const cut = Math.max(head.lastIndexOf(", "), head.lastIndexOf(" — "));
+  if (cut >= 35) return head.slice(0, cut);
+  return head.replace(/\s+\S*$/, "").replace(/[\s—–|,:-]+$/, "");
+};
 export function layout(pg: Page) {
   const { t } = pg;
   const L = t.lang;
@@ -70,7 +88,7 @@ ${pg.noindex ? `<meta name="robots" content="noindex,follow">` : `<link rel="can
 ${VERIFY.google ? `<meta name="google-site-verification" content="${esc(VERIFY.google)}">` : ""}${VERIFY.bing ? `<meta name="msvalidate.01" content="${esc(VERIFY.bing)}">` : ""}
 <meta name="theme-color" content="#0E2219"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=4">
+<link rel="stylesheet" href="/styles.css?v=5">
 <script async src="https://www.googletagmanager.com/gtag/js?id=${ADS.id}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ADS.id}');gtag('config','G-M839T153TN');${pg.path === "/thanks" ? `gtag('event','conversion',{send_to:'${ADS.quote}',value:1.0,currency:'USD'});` : ""}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(a)gtag('event','conversion',{send_to:'${ADS.whatsapp}',value:1.0,currency:'USD'});},true);</script>
 ${(pg.jsonLd ?? []).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("")}
@@ -101,7 +119,7 @@ ${SITE.whatsapp ? `<a class="hd-wa" href="${waUrl(t)}" target="_blank" rel="noop
 <p class="small ft-copy">© ${new Date().getUTCFullYear()} ${SITE.company}. ${esc(t.rights)}</p></div></footer>
 ${SITE.whatsapp ? `<a class="wa" href="${waUrl(t)}" target="_blank" rel="noopener" aria-label="${esc(t.waChat)}">${WA_ICON}<span>${esc(t.waChat)}</span></a>` : ""}
 <script>window.__T=${JSON.stringify(clientT)};window.__L=${JSON.stringify(L)};window.__CUR=${JSON.stringify(t.cur)};window.__LOCALE=${JSON.stringify(t.locale)};${pg.scriptData ? `window.__D=${JSON.stringify(pg.scriptData).replace(/</g, "\\u003c")};` : ""}</script>
-<script src="/app.js?v=4" defer></script><script src="/motion.js?v=1" defer></script>
+<script src="/app.js?v=5" defer></script><script src="/motion.js?v=1" defer></script>
 </body></html>`;
 }
 

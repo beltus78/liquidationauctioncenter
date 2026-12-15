@@ -31,11 +31,15 @@ def nice(n):
 
 out = []
 for no, r in enumerate(L, start=1001):
-    slug0, cat, typ, src, cond, units, ukey, price, image, names, items, notes = r
+    slug0, cat, typ, src, cond, units, ukey, price, image, names, items, notes = r[:12]
+    # Optional 13th/14th fields: (about_en, about_fr, about_es), (meta_en, meta_fr, meta_es).
+    # price None = sourced to order, "price on request" (quote only); units None = varies.
+    about = r[12] if len(r) > 12 else None
+    meta = r[13] if len(r) > 13 else None
     slug = RENAME.get(slug0, slug0)
     ratio = RATIO[cond]
     if cat in HIGH or (slug.startswith("ps5") and cond == "overstock"): ratio = 0.72 if cond == "overstock" else 0.5
-    retail = nice(price / ratio)
+    retail = nice(price / ratio) if price is not None else None
     t = TYPE[typ]
     titles = [
         f"{names[0]} {t[0]} — {phrase(src, cond, 0)}",
@@ -48,10 +52,14 @@ for no, r in enumerate(L, start=1001):
                 "name": {"en": names[0], "fr": names[1], "es": names[2]},
                 "title": {"en": titles[0], "fr": titles[1], "es": titles[2]},
                 "items": {"en": items[0], "fr": items[1], "es": items[2]},
-                "note": {"en": notes[0], "fr": notes[1], "es": notes[2]}})
+                "note": {"en": notes[0], "fr": notes[1], "es": notes[2]},
+                **({"about": {"en": about[0], "fr": about[1], "es": about[2]}} if about else {}),
+                **({"meta": {"en": meta[0], "fr": meta[1], "es": meta[2]}} if meta else {})})
 json.dump(out, open(os.path.join(HERE, "..", "src", "data-lots.json"), "w"), ensure_ascii=False, indent=1)
+def cpu_s(o):
+    return f'{o["price"] / o["units"]:.2f}' if o["price"] is not None and o["units"] else ""
 with open(os.path.join(HERE, "..", "lot-price-review.csv"), "w") as f:
     f.write("lot,slug,category,type,source,condition,units,unit,price_usd,est_retail_usd,cost_per_unit_usd,title_en\n")
     for o in out:
-        f.write(f'{o["no"]},{o["slug"]},{o["cat"]},{o["type"]},{o["source"]},{o["cond"]},{o["units"]},{o["unit"]},{o["price"]},{o["retail"]},{o["price"]/o["units"]:.2f},"{o["title"]["en"]}"\n')
+        f.write(f'{o["no"]},{o["slug"]},{o["cat"]},{o["type"]},{o["source"]},{o["cond"]},{o["units"]},{o["unit"]},{o["price"]},{o["retail"]},{cpu_s(o)},"{o["title"]["en"]}"\n')
 print(len(out), "lots")

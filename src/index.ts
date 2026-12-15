@@ -155,6 +155,7 @@ const MSG = {
   payBy: { en: "The pay-by date must be today or within the next 3 days.", fr: "La date de paiement doit être aujourd'hui ou dans les 3 prochains jours.", es: "La fecha de pago debe ser hoy o dentro de los próximos 3 días." },
   empty: { en: "Your order list is empty.", fr: "Votre liste est vide.", es: "Su lista está vacía." },
   item: { en: "Your list contains an item that is no longer available.", fr: "Votre liste contient un lot qui n'est plus offert.", es: "Su lista contiene un lote que ya no está disponible." },
+  quoteOnly: { en: "Your list includes a lot priced on request, so it can only be sent as a quote request.", fr: "Votre liste contient un lot à prix sur demande : elle ne peut être envoyée que comme demande de soumission.", es: "Su lista incluye un lote con precio a consultar, así que solo puede enviarse como solicitud de cotización." },
   agree: { en: "Please accept the terms of sale.", fr: "Veuillez accepter les conditions de vente.", es: "Acepte las condiciones de venta." },
 } satisfies Record<string, Record<Lang, string>>;
 type Msg = keyof typeof MSG;
@@ -205,8 +206,10 @@ async function order(req: Request, env: Env) {
     const items = raw.map((i) => {
       const l = BY_SLUG.get(String(i.slug)); const qty = Math.floor(Number(i.qty));
       if (!l || !(qty >= 1 && qty <= 20)) v.fail("item");
-      return { no: l!.no, slug: l!.slug, name: l!.title.en, qty, unit_price_usd: l!.price, line_usd: l!.price * qty };
+      return { no: l!.no, slug: l!.slug, name: l!.title.en, qty, unit_price_usd: l!.price, line_usd: (l!.price ?? 0) * qty };
     });
+    // Price-on-request lots can only be quoted, never ordered.
+    if (o.mode === "order" && items.some((i) => i.unit_price_usd === null)) v.fail("quoteOnly");
     const subtotal_usd = items.reduce((s, l) => s + l.line_usd, 0);
     if (!allowedPay(country, subtotal_usd).includes(o.payment)) v.fail("pay");
 
@@ -218,8 +221,8 @@ async function order(req: Request, env: Env) {
     const t = strings(lang, o.currency);
     const isQuote = o.mode === "quote";
     const m = (usd: number) => money(toCur(usd, o.currency), t);
-    const table = `<table cellpadding="6" style="border-collapse:collapse;font-size:14px;width:100%">${items.map((l) => `<tr style="border-bottom:1px solid #E7DFC9"><td>${esc(t.lot)} ${l.no}</td><td>${esc(BY_SLUG.get(l.slug)!.title[lang])}</td><td>× ${l.qty}</td><td align="right">${esc(m(l.line_usd))}</td></tr>`).join("")}</table>
-<p><b>${esc(t.subtotal)}:</b> ${esc(m(subtotal_usd))}${o.currency === "CAD" ? ` (${esc(money(subtotal_usd, { ...t, cur: "USD" }))} USD)` : ""}<br><span style="color:#5B6B60">${esc(t.freightLater)}</span></p>`;
+    const table = `<table cellpadding="6" style="border-collapse:collapse;font-size:14px;width:100%">${items.map((l) => `<tr style="border-bottom:1px solid #E7DFC9"><td>${esc(t.lot)} ${l.no}</td><td>${esc(BY_SLUG.get(l.slug)!.title[lang])}</td><td>× ${l.qty}</td><td align="right">${esc(l.unit_price_usd === null ? t.priceOnRequest : m(l.line_usd))}</td></tr>`).join("")}</table>
+<p><b>${esc(t.subtotal)}:</b> ${esc(m(subtotal_usd))}${items.some((i) => i.unit_price_usd === null) ? ` + ${esc(t.priceOnRequest)}` : ""}${o.currency === "CAD" ? ` (${esc(money(subtotal_usd, { ...t, cur: "USD" }))} USD)` : ""}<br><span style="color:#5B6B60">${esc(t.freightLater)}</span></p>`;
     const rows: [string, unknown][] = [["Number", order_number], ["Type", isQuote ? "QUOTE REQUEST" : "ORDER"], ["Name", o.full_name], ["Company", o.company], ["Email", o.email], ["Phone", o.phone],
       ["Buyer type", o.buyer_type], [country === "CA" ? "GST/HST no." : "Resale / tax ID", o.tax_id], ["Ship to", `${o.address}, ${o.city}, ${o.region} ${o.postal}, ${country}`], ["Delivery", o.delivery_type],
       ["Payment", tk(strings("en", "USD"), `pay:${o.payment}`)], ["Will pay by", o.pay_by], ["Currency shown", o.currency], ["Notes", o.notes], ["Site language", lang]];
@@ -228,7 +231,7 @@ async function order(req: Request, env: Env) {
 ${pay.lines.map((x) => `<p style="margin:0 0 4px">${esc(x)}</p>`).join("")}<p style="margin:8px 0 0;font-size:13px">${esc(PAY_REF[lang].replace("{n}", order_number))}</p>
 <p style="margin:6px 0 0;font-size:13px">${esc(PAY_WAIT[lang])}</p></div>`;
     await Promise.all([
-      sendEmail(env, env.SALES_EMAIL, `${isQuote ? "Quote request" : "New order"} ${order_number} — ${o.company} (${o.region}, ${country}) ${money(subtotal_usd, strings("en", "USD"))}`, mail(isQuote ? "New quote request" : "New order", fields(rows) + table), o.email),
+      sendEmail(env, env.SALES_EMAIL, `${isQuote ? "Quote request" : "New order"} ${order_number} — ${o.company} (${o.region}, ${country}) ${money(subtotal_usd, strings("en", "USD"))}${items.some((i) => i.unit_price_usd === null) ? " + price on request" : ""}`, mail(isQuote ? "New quote request" : "New order", fields(rows) + table), o.email),
       sendEmail(env, o.email, `${t.thanksTitle} — ${order_number} · ${SITE.name}`, mail(t.thanksTitle, `<p>${esc((isQuote ? t.thanksQuote : t.thanksOrder).replace("{n}", order_number))}</p>${table}${payBlock}`, lang), env.SALES_EMAIL),
     ]);
     return json({ ok: true, orderNumber: order_number, mode: o.mode });
