@@ -689,6 +689,94 @@ The safest way into phones is one case pack, a written checklist and a spreadshe
 
 Browse our [liquidation lots](/lots), or [request a quote](/order-list?mode=quote) for phone case packs delivered anywhere in the US or Canada.`,
   },
+  {
+    slug: "ps4-ps5-console-pallets-reseller-guide",
+    title: "PS4 and PS5 Pallets: A Reseller's Guide to Buying Console Lots",
+    seoTitle: "PS4 & PS5 Pallets: A Reseller's Guide to Console Lots",
+    description: "Buying PS4 or PS5 pallets to resell? Compare console lot formats, sealed vs returned units, and the checks to run on every console before you list it.",
+    excerpt: "Console lots range from a handful of returned PS5s to sealed truckloads. Here is how to pick the right format and what to check on every PS4 and PS5 before you resell it.",
+    published: "2026-12-18",
+    body: `Game consoles are some of the most wanted items in liquidation. They hold their value better than most electronics, sell all year and peak before the holidays. They are also expensive per unit, so one console that will not boot, will not read discs or is still tied to its previous owner eats a real share of a lot's margin.
+
+This guide is for resellers, game shops, pawn shops and online sellers looking at **PS4 and PS5 pallets** and smaller console lots. It covers the lot formats you will see, how sealed overstock differs from customer returns, the checks to run on every console, and how US and Canadian buyers can plan a first order. A note on our name: "Auction" is only part of the brand. Every lot on this site has a fixed price, with no bidding. Our guide to [auctions vs fixed-price lots](/guides/liquidation-auction-vs-fixed-price-lots) explains the difference.
+
+## Console lot formats
+
+Console lots come in four main sizes, and the right one depends on how many units you can test and sell in a month:
+
+- **Case packs.** A small box of consoles, often customer returns. A good first order for a game shop that wants to test, clean and refurbish a handful of units, like our [returned gaming consoles case pack](/lot/ps5-console-case-pack).
+- **Pallets.** A larger quantity of one console family, either sealed overstock such as the [next-gen gaming consoles pallet](/lot/ps5-console-pallet) or returns such as the [previous-gen game consoles pallet](/lot/ps4-console-pallet).
+- **Truckloads.** Many pallets of sealed consoles in master cartons, like the [slim gaming consoles truckload](/lot/ps5-slim-truckload). These suit established electronics distributors; proof of business is required before shipping.
+- **Games and accessories gaylords.** Not consoles, but a natural add-on: a [video games and gaming accessories gaylord](/lot/video-games-gaylord) supplies the discs, controllers and headsets that help console listings sell.
+
+Our [lot sizes guide](/guides/liquidation-lot-sizes-case-pack-gaylord-pallet-truckload) explains how each format is packed and delivered. To see every console lot side by side, browse the [electronics category](/lots/electronics).
+
+## Sealed overstock vs customer returns
+
+The condition label on a lot changes the whole plan.
+
+**New overstock** is surplus stock still in the retail box. It needs the least work: check that seals and serial labels are intact, store the boxes flat and dry, and list.
+
+**Customer returns** are consoles sent back to a store. Some were returned unopened or because the buyer changed their mind; others have a fault, a missing controller or cable, or signs of use. Returns can be bought for less per unit, but every console has to be opened, powered on and tested before it can be sold honestly. Contents and condition vary from lot to lot, so read each lot page and plan for a share of units that need repair or sell only for parts.
+
+## PS5 vs PS4: who buys which
+
+**PS5 consoles** are the main event. Buyers search by edition, so note on every unit whether it is a disc or digital edition and whether it is an original or Slim model. Digital editions have no built-in disc drive; on Slim models a separate disc drive can be attached, so say clearly whether one is included.
+
+**PS4 consoles** are the budget option. Families, younger players and retro gamers still buy them because the game library is large and used discs are easy to find. Expect more wear on older returns: thumbstick drift, dusty fans and worn HDMI ports.
+
+If you also want other console families, the electronics category lists [current-generation 4K home consoles](/lot/xbox-series-console-pallet) and [hybrid handheld consoles](/lot/switch-handheld-console-case-pack).
+
+## Check every console before you list it
+
+Run the same test on every unit and record the result in a spreadsheet, one row per serial number.
+
+### 1. Serial number and model
+
+The serial number and model number are on the label of the console and on the box. Model numbers start with CFI- on PS5 and CUH- on PS4, and they tell you which hardware revision you have. Make sure the console and box match. A mismatch makes a console harder to sell.
+
+### 2. Power, update and display
+
+Connect the console to a TV, power it on and let it run the latest system software update. Watch for a console that turns off on its own, a blinking light with no picture, or a picture that flickers. A console that powers on but shows no image often points to a damaged HDMI port, one of the most common console repairs.
+
+### 3. Disc drive
+
+On disc editions, insert a game disc, let it install or start, then eject it. A drive that will not read or will not eject turns a disc console into a digital one in practice, and it has to be listed that way.
+
+### 4. Fan, heat and noise
+
+Play a demanding game for a while. Loud fan noise, hot air with little airflow or a sudden shutdown suggest dust build-up or a cooling problem. Cleaning the vents is routine; a console that still overheats should go to repair or be sold as is with a clear description.
+
+### 5. Controllers and ports
+
+Test every controller that came with the console: both thumbsticks for drift, every button, the triggers, the touchpad, the speaker and the charging port. Test the console's USB ports with a controller cable or a drive. Note any missing controller, stand, cable or power cord on the unit's row.
+
+### 6. Accounts and online access
+
+A returned console may still be signed in to someone else's account. On a PS4, check that it is not activated as someone's primary console; on a PS5, check console sharing and offline play. Then sign in with your own test account to confirm the console can reach the online network, because console makers can restrict a console's access to online services. Finally, run a full factory reset so the console boots to first-time setup with no profiles, saved passwords or parental-control PINs left behind.
+
+## Prepare and list
+
+- **Clean** vents, ports and controllers, and photograph the real unit, front, back and ports.
+- **Grade honestly.** Use plain words: sealed, open box, light wear, heavy wear, for parts. State what is included and what is missing.
+- **Group listings** by model, edition (disc or digital) and grade. Buyers search exactly that way.
+- **Bundle** games and accessories from a gaylord to make a listing stand out.
+- **Recycle** units that cannot be repaired through a certified electronics recycler. Many US states and Canadian provinces have electronics recycling rules, and several provinces add an environmental handling fee to electronics sales, so check what applies where you sell.
+
+## Work out your numbers first
+
+Before you order, look at recent sold listings for each model and grade in your market and estimate a realistic resale range, then set aside an allowance for repairs, parts-only units, packaging and marketplace fees. Our guide to [cost per unit and retail value](/guides/liquidation-lot-profit-cost-per-unit-retail-value) shows how to turn a lot price into a landed cost per console. Console prices move around new launches and the holidays, so sell steadily rather than hold stock.
+
+## Ordering consoles from Canada
+
+Console case packs and pallets ship to every province. Plan for customs clearance, GST/HST and any provincial sales tax, and decide whether to pay in USD or CAD. Our [guide to buying US liquidation lots from Canada](/guides/buying-us-liquidation-pallets-from-canada) covers brokers and taxes, and the [Canada page](/canada) explains delivery.
+
+## Start small, then scale
+
+The safest route into consoles is one case pack, a written test routine and a spreadsheet with one row per serial number. Once you know how long testing takes and how your grades sell, move up to a pallet.
+
+Browse our [liquidation lots](/lots), or [request a quote](/order-list?mode=quote) for PS4 or PS5 console lots delivered anywhere in the US or Canada.`,
+  },
 ];
 
 GUIDES.push(...PROVINCE_GUIDES);
