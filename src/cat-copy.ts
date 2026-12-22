@@ -122,4 +122,97 @@ La lista completa está en nuestra guía [Buying used iPhones in bulk](${GUIDE_I
       ],
     },
   },
+  apparel: {
+    en: {
+      description: "Clothing and shoe liquidation pallets from department-store returns, shelf pulls and warehouse-club overstock, with how to sort, size and price them.",
+      heading: "Department-store and warehouse-club apparel liquidation",
+      body: `Many resellers search for clothing liquidation by the name of the store they shop at. What actually matters is the channel the goods came from, because that decides how the lot looks when you open it. Our apparel and footwear lots are described by channel and condition, never by a promise about one retailer, and every lot has a fixed price, with no bidding ("Auction" is only part of our name).
+
+### The three channels behind most clothing lots
+
+- **Department-store returns and shelf pulls.** Mall-style stores pull seasonal stock, end-of-line sizes and items from returns counters. Expect mixed women's, men's and kids' clothing, activewear, shoes and accessories, often still tagged, as in our [department store apparel pallet](/lot/department-store-apparel-pallet) and [athletic shoes pallet](/lot/athletic-shoes-pallet).
+- **Warehouse-club overstock.** Membership warehouse stores buy deep in a few lines, so their surplus tends to be new, sealed multipacks and basics in larger runs of the same item, like the [warehouse club apparel pallet](/lot/warehouse-club-apparel-pallet). Less variety, easier to list.
+- **Online returns.** Polybagged tops, dresses, activewear and denim sent back by web shoppers, usually for fit. See the [online-return apparel gaylord](/lot/amazon-apparel-gaylord).
+
+Footwear has its own lots: [boxed mixed footwear](/lot/shoebox-mixed-footwear-pallet), and seasonal lines such as [winter outerwear](/lot/winter-outerwear-pallet) and [heavy-duty workwear](/lot/carhartt-workwear-pallet). Volume buyers who sort by weight can look at the [clothing bale truckload](/lot/clothing-bales-truckload).
+
+### Sorting a clothing lot
+
+1. **Separate by condition first:** tagged new, untagged like-new, and pieces needing a wash, a button or a stain check.
+2. **Then by size and department,** so you see which sizes you actually received before you plan racks or listings.
+3. **Pair shoes as you go** and set aside singles; boxed shoes with damaged boxes still sell, but say so.
+4. **Pull anything with safety concerns**, such as children's items under a recall; check recalls at cpsc.gov or Health Canada.
+
+Clothing sells best when it matches the season, so time an outerwear order for autumn and activewear for the new year. In Canada, garments need a bilingual fibre-content label, which most branded pieces already carry. Each lot page lists typical contents; actual sizes, styles and condition vary from lot to lot. For a mixed order or delivery to Canada, [request a quote](/order-list?mode=quote).`,
+      faqHeading: "Apparel lots: frequently asked questions",
+      faq: [
+        ["Do your clothing lots come from a specific retailer?", "We describe lots by channel (department-store returns and shelf pulls, warehouse-club overstock, online returns) and condition rather than promising a single store. Brands can appear in the item list when they are typical of the lot, but contents vary from lot to lot."],
+        ["What is the difference between shelf pulls and customer returns in clothing?", "Shelf pulls were taken off the sales floor unsold, often for the end of a season, so most pieces are new and many still have tags. Customer returns were bought and brought back; some are unworn, others need a wash or a small repair."],
+        ["Are sizes and styles guaranteed?", "No. Apparel lots are sold as described on the listing, and the size and style mix varies from lot to lot. Sort and count sizes when the lot arrives before you plan displays or listings."],
+        ["Which apparel lot suits a first order?", "A single pallet or gaylord from one channel, such as new warehouse-club overstock, is the easiest to sort and list. Mixed returns pay off once you have a sorting routine and somewhere to sell lower grades."],
+        ["Can I buy clothing lots in Canada?", "Yes. We deliver to every province and territory with pricing in CAD or USD. Allow for customs clearance and GST/HST; request a quote and we confirm the delivered total before you pay."],
+      ],
+    },
+  },
+  beauty: {
+    en: {
+      description: "Health and beauty liquidation lots from pharmacy shelf pulls and overstock: vitamins, skin care, cosmetics and fragrance, with expiry and labelling checks.",
+      heading: "Pharmacy and drugstore health & beauty liquidation",
+      body: `Searches for pharmacy or drugstore liquidation usually mean one thing: health and beauty stock that left a store shelf unsold. Our health and beauty lots are described by channel and condition, not by a promise about one chain, and every lot has a fixed price, with no bidding ("Auction" is only part of our name).
+
+### Where health and beauty lots come from
+
+- **Pharmacy shelf pulls.** Stores reset planograms, change packaging and clear seasonal displays, which pulls vitamins, skin care, oral care and first-aid items off the shelf. The [pharmacy health and beauty pallet](/lot/pharmacy-health-beauty-pallet) is this kind of lot, and it is checked for expiry dates before shipping.
+- **Cosmetics shelf pulls.** Discontinued shades and display resets produce [makeup and cosmetics gaylords](/lot/makeup-cosmetics-gaylord): palettes, lip products and nail polish in high counts.
+- **Brand and distributor overstock.** New, boxed surplus such as the [fragrance case pack](/lot/fragrance-case-pack), [body mists](/lot/victoria-secret-mists-case-pack) and [wigs and hair extensions](/lot/hair-wigs-case-pack). Case packs are a low-risk way to test a category.
+
+### Checks before you list
+
+1. **Expiry and lot codes.** Sort by date as soon as the lot arrives and sell the shortest-dated items first. Products without a printed date may carry a period-after-opening symbol instead.
+2. **Seals and tamper evidence.** Set aside anything opened, swatched or with a broken seal; most marketplaces will not accept it as new.
+3. **Labels in Canada.** Cosmetics sold in Canada need bilingual English and French labelling, and vitamins and supplements are natural health products that should carry an NPN. US-only packaging may suit export or a US sales channel better.
+4. **Marketplace rules.** Several online marketplaces restrict topicals, supplements and fragrance or require approval; check before you buy for a channel.
+
+Store beauty stock cool and dry, away from direct sun, especially fragrance and nail polish. Each lot page lists typical contents; actual items and dates vary from lot to lot. For several lots or delivery to Canada, [request a quote](/order-list?mode=quote).`,
+      faqHeading: "Health & beauty lots: frequently asked questions",
+      faq: [
+        ["Do your health and beauty lots come from a specific pharmacy chain?", "We describe lots by channel (pharmacy and cosmetics shelf pulls, brand overstock) and condition rather than promising a single chain. Brands can appear in a lot's item list when they are typical of it, but contents vary from lot to lot."],
+        ["How are expiry dates handled?", "The pharmacy health and beauty pallet is checked for expiry dates before shipping, as its lot page explains. We still recommend sorting every lot by date on arrival and selling short-dated items first."],
+        ["Is the condition of every item guaranteed?", "No. Lots are sold as described on the listing. Shelf pulls are mostly new, but some boxes can be dented or items opened. Set those aside and price or dispose of them separately."],
+        ["Can I resell vitamins and supplements from a lot?", "Usually yes, if they are sealed and in date, but rules depend on where you sell. Some marketplaces need approval for supplements and topicals, and in Canada natural health products should carry an NPN. Check your channel's rules first."],
+        ["Which beauty lot is best for a first order?", "A case pack such as fragrance or body mists keeps the count manageable and the products easy to list. Mixed pharmacy pallets suit bin stores, discount shops and flea market booths that can move many low-price items."],
+      ],
+    },
+  },
+  appliances: {
+    en: {
+      description: "Appliance liquidation pallets and truckloads from warehouse-club and big-box returns, shelf pulls and scratch-and-dent stock, with testing and freight tips.",
+      heading: "Warehouse-club and big-box appliance liquidation",
+      body: `Appliance resellers often search by the name of a warehouse club or home store, but the useful questions are the channel, the condition label and how the goods will reach you. Our appliance lots are described that way, never by a promise about one retailer, and every lot has a fixed price, with no bidding ("Auction" is only part of our name).
+
+### The kinds of appliance lots
+
+- **Warehouse-club shelf pulls and overstock.** Membership stores carry deep runs of a few countertop models, so their surplus is often several units of the same microwaves, toaster ovens and slow cookers, mostly unused with box wear, like the [microwaves and countertop appliances pallet](/lot/hamilton-beach-microwave-pallet).
+- **Big-box customer returns.** Mixed small kitchen and floor-care returns: [countertop kitchen appliances](/lot/kitchen-appliance-pallet), [pressure cookers and vacuums](/lot/instant-pot-vacuum-mix-pallet), [cookware and small appliances](/lot/kitchen-cookware-small-appliances-pallet) and a [small household appliances gaylord](/lot/kenmore-black-decker-gaylord). Some units are like new, others need a part or a clean.
+- **Seasonal and home-improvement returns.** [Window and portable air conditioners](/lot/air-conditioner-pallet) return in volume after summer.
+- **Major appliances.** [Compact fridges, ranges and espresso machines](/lot/major-appliance-mixed-pallet) by the pallet, and the [scratch-and-dent major appliances truckload](/lot/scratch-dent-appliances-truckload) for outlets that can sell washers, dryers and refrigerators with cosmetic marks. Restaurant buyers can ask for the [commercial kitchen equipment pallet](/lot/commercial-kitchen-equipment-pallet), sourced to order.
+
+### Test before you sell
+
+1. **Power and core function:** heats, cools, spins or suctions as it should, with no burning smell or tripped breaker.
+2. **Parts count:** turntables, carafes, filters, hoses, window kits and remotes are the parts most often missing.
+3. **Recalls:** look up model numbers at cpsc.gov in the US or the Health Canada recalls site before you list.
+4. **Grade honestly:** new in box, open box, used working, or for parts.
+
+Large appliances need a dock, a forklift or liftgate delivery, so read our guide to [receiving liquidation freight](/guides/receiving-liquidation-freight-dock-liftgate-damage-claims) before you order a pallet of fridges or a truckload. Each lot page lists typical contents; actual models and condition vary from lot to lot. For a truckload or delivery to Canada, [request a quote](/order-list?mode=quote).`,
+      faqHeading: "Appliance lots: frequently asked questions",
+      faq: [
+        ["Do your appliance lots come from a specific store?", "We describe lots by channel (warehouse-club shelf pulls and overstock, big-box customer returns, seasonal returns, scratch-and-dent) and condition rather than promising a single retailer. Brands can appear in the item list when they are typical of the lot, but contents vary."],
+        ["Are returned appliances in working order?", "Not always. Returns can include units that work perfectly, units missing a part and units that need repair. Lots are sold as described on the listing, so test every unit and grade it before you price it."],
+        ["What does scratch and dent mean for appliances?", "Scratch-and-dent appliances have cosmetic damage such as dents, scuffs or marked panels. The lot page describes the condition; check each machine on arrival and disclose the marks when you sell."],
+        ["How are appliance pallets and truckloads delivered?", "By freight carrier. A loading dock or forklift is easiest; without one, ask for liftgate delivery when you request a quote. Inspect the load before you sign the delivery receipt."],
+        ["Can I buy appliance lots for delivery to Canada?", "Yes. We deliver to every province and territory with pricing in CAD or USD. Allow for customs clearance, GST/HST and any provincial environmental handling fees on appliances; request a quote and we confirm the delivered total before you pay."],
+      ],
+    },
+  },
 };

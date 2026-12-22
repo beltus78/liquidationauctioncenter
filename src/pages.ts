@@ -138,7 +138,7 @@ ${items.length ? `<div class="grid">${items.map((l, i) => lotCard(t, l, i < 6)).
 export const lots = (t: T, url: URL) => { const f = pickFilters(url); return listing(t, "/lots", f.cat ? tk(t, `cat:${f.cat}`) : t.allLots, f.cat ? tk(t, `catD:${f.cat}`) : t.lotsD, f); };
 // <title> for category pages where Search Console shows what buyers actually type (h1 stays the short category name).
 const CAT_TITLE: Partial<Record<T["lang"], Partial<Record<CatSlug, string>>>> = {
-  en: { phones: "Bulk iPhone & Phone Lots", electronics: "Electronics Pallets & Gaming Lots" },
+  en: { phones: "Bulk iPhone & Phone Lots", electronics: "Electronics Pallets & Gaming Lots", apparel: "Clothing & Shoe Liquidation Pallets", beauty: "Health & Beauty Liquidation Lots", appliances: "Appliance Liquidation Pallets & Lots" },
   fr: { phones: "Lots de téléphones et iPhone", tools: "Lots d'outils de liquidation" },
   es: { phones: "Lotes de celulares y iPhone", appliances: "Lotes de electrodomésticos", tools: "Lotes de herramientas eléctricas" },
 };
