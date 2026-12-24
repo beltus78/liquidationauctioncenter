@@ -171,7 +171,7 @@ export const PRIVACY: Record<Lang, Sec[]> = {
   en: [
     ["What we collect", ["The details you enter in our order, quote and contact forms (name, company, email, phone, delivery address, optional tax ID, notes) and the lots you request. We don't use advertising trackers or sell personal information."]],
     ["Why", ["To answer your request, quote freight, process your order and payment, arrange delivery and keep the business records the law requires."]],
-    ["Who sees it", ["Our team, our email provider (Resend) and hosting provider (Cloudflare), and the freight carrier or customs broker handling your shipment."]],
+    ["Who sees it", ["Our team, our email and hosting provider (Cloudflare), and the freight carrier or customs broker handling your shipment."]],
     ["How long", ["Order records are kept for 7 years for tax purposes; unanswered quote requests and messages are deleted after 24 months."]],
     ["Your choices", ["Email us to access, correct or delete your information. Canadian buyers have rights under PIPEDA; California residents under the CCPA. We'll respond within 30 days."]],
     ["Cookies", ["We use only essential cookies to remember your language, currency and order list. No analytics or advertising cookies."]],
@@ -179,7 +179,7 @@ export const PRIVACY: Record<Lang, Sec[]> = {
   fr: [
     ["Ce que nous recueillons", ["Les renseignements saisis dans nos formulaires de commande, de soumission et de contact (nom, entreprise, courriel, téléphone, adresse de livraison, numéro fiscal facultatif, notes) et les lots demandés. Nous n'utilisons pas de traceurs publicitaires et ne vendons pas de renseignements personnels."]],
     ["Pourquoi", ["Pour répondre à votre demande, soumettre le transport, traiter votre commande et votre paiement, organiser la livraison et conserver les registres exigés par la loi."]],
-    ["Qui y a accès", ["Notre équipe, notre fournisseur de courriel (Resend) et d'hébergement (Cloudflare), ainsi que le transporteur ou le courtier en douane de votre envoi."]],
+    ["Qui y a accès", ["Notre équipe, notre fournisseur de courriel et d'hébergement (Cloudflare), ainsi que le transporteur ou le courtier en douane de votre envoi."]],
     ["Durée", ["Les dossiers de commande sont conservés 7 ans à des fins fiscales ; les demandes et messages sans suite sont supprimés après 24 mois."]],
     ["Vos droits", ["Écrivez-nous pour consulter, corriger ou supprimer vos renseignements. Les acheteurs canadiens sont protégés par la LPRPDE et, au Québec, par la Loi 25. Réponse sous 30 jours."]],
     ["Témoins", ["Seuls des témoins essentiels mémorisent votre langue, votre devise et votre liste. Aucun témoin analytique ou publicitaire."]],
@@ -187,7 +187,7 @@ export const PRIVACY: Record<Lang, Sec[]> = {
   es: [
     ["Qué recopilamos", ["Los datos que ingresas en nuestros formularios de pedido, cotización y contacto (nombre, empresa, correo, teléfono, dirección de entrega, ID fiscal opcional, notas) y los lotes que solicitas. No usamos rastreadores publicitarios ni vendemos datos personales."]],
     ["Para qué", ["Para responder tu solicitud, cotizar el flete, procesar tu pedido y pago, organizar la entrega y conservar los registros que exige la ley."]],
-    ["Quién los ve", ["Nuestro equipo, nuestro proveedor de correo (Resend) y de hosting (Cloudflare), y el transportista o agente aduanal de tu envío."]],
+    ["Quién los ve", ["Nuestro equipo, nuestro proveedor de correo y de hosting (Cloudflare), y el transportista o agente aduanal de tu envío."]],
     ["Por cuánto tiempo", ["Los registros de pedidos se guardan 7 años por motivos fiscales; las solicitudes y mensajes sin respuesta se eliminan a los 24 meses."]],
     ["Tus derechos", ["Escríbenos para consultar, corregir o eliminar tus datos. Los compradores canadienses tienen derechos bajo PIPEDA; los residentes de California bajo la CCPA. Respondemos en 30 días."]],
     ["Cookies", ["Solo usamos cookies esenciales para recordar tu idioma, moneda y lista de pedido. Sin cookies analíticas ni publicitarias."]],

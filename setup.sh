@@ -17,13 +17,13 @@ if ! command -v node >/dev/null 2>&1 || [ "$(node -p 'parseInt(process.versions.
 fi
 echo "Node $(node -v)"
 
-bold "1/5  Installing packages"
+bold "1/4  Installing packages"
 npm install --no-audit --no-fund
 
-bold "2/5  Signing in to Cloudflare"
+bold "2/4  Signing in to Cloudflare"
 if npx wrangler whoami 2>/dev/null | grep -q "You are logged in"; then echo "Already signed in."; else npx wrangler login; fi
 
-bold "3/5  Creating the database"
+bold "3/4  Creating the database"
 if grep -q REPLACE_WITH_DATABASE_ID wrangler.jsonc; then
   out=$(npx wrangler d1 create liquidationauctioncenter 2>&1 || true)
   id=$(printf "%s" "$out" | grep -oE '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' | head -1)
@@ -34,11 +34,7 @@ if grep -q REPLACE_WITH_DATABASE_ID wrangler.jsonc; then
 fi
 npx wrangler d1 migrations apply liquidationauctioncenter --remote
 
-bold "4/5  Publishing the site"
+bold "4/4  Publishing the site"
 npx wrangler deploy
-
-bold "5/5  Email key (Resend)"
-read -r -s -p "Resend API key (Enter to skip for now): " key; echo
-if [ -n "$key" ]; then printf "%s" "$key" | npx wrangler secret put RESEND_API_KEY >/dev/null && echo "  ✓ saved"; else echo "  – skipped (orders are still saved in the database)"; fi
 
 bold "Done — open the workers.dev address printed in step 4. Next: README.md → 'Connect the domain'."

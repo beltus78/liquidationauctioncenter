@@ -25,7 +25,7 @@ Deploys automatically from GitHub (`main`) with Cloudflare Workers Builds.
 ## Cloudflare setup (one time)
 1. **Workers & Pages → Create → Import a repository** → `beltus78/liquidationauctioncenter`, branch `main`. Build command: none. Deploy command: `npx wrangler deploy`.
 2. **Settings → Domains & Routes** → add `liquidationauctioncenter.com` and `www.liquidationauctioncenter.com` (www redirects to the apex).
-3. **Email Sending** (done): Email Service → Email Sending → liquidationauctioncenter.com is onboarded; the Worker sends through the `EMAIL` binding in `wrangler.jsonc`. A `RESEND_API_KEY` secret is only an optional fallback.
+3. **Email Sending** (done): Email Service → Email Sending → liquidationauctioncenter.com is onboarded; the Worker sends through the `EMAIL` binding in `wrangler.jsonc`.
 4. **Inbox:** sales@ is a Zoho Mail (Forever Free) mailbox — the domain's MX/SPF/DKIM point to Zoho. Don't turn on Cloudflare Email Routing for the apex (it would replace Zoho's MX).
 
 The D1 database already exists (id in `wrangler.jsonc`) with the tables from `migrations/0001_init.sql`.
