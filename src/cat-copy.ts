@@ -215,4 +215,42 @@ Large appliances need a dock, a forklift or liftgate delivery, so read our guide
       ],
     },
   },
+  home: {
+    fr: {
+      description: "Lots de liquidation maison et saisonnier : retours de rénovation, terrasse, déco des fêtes, literie et tapis, à prix fixe, livrés aux États-Unis et au Canada.",
+      heading: "Liquidation maison, rénovation et saisonnier : bien choisir son lot",
+      body: `Beaucoup de revendeurs cherchent des lots de liquidation de grandes surfaces de rénovation : mobilier de terrasse, décorations des fêtes, articles d'entretien, petit outillage. Les vraies questions sont ailleurs que dans le nom du magasin : de quel canal vient la marchandise, dans quel état elle arrive et à quel moment de l'année la revendre. Nos lots sont décrits ainsi, à prix fixe et sans enchères (« Auction » ne fait partie que de notre nom).
+
+### D'où viennent les lots maison et saisonniers
+
+- **Retours clients de rénovation et de saison.** Ventilateurs, aspirateurs, articles d'extérieur et pièces de terrasse rapportés en magasin : certains sont neufs dans une boîte ouverte, d'autres incomplets ou marqués. Voir la [palette d'articles saisonniers d'extérieur](/lot/seasonal-outdoor-ride-on-pallet) et la [palette aspirateurs, ventilateurs et maison](/lot/lasko-shark-home-pallet).
+- **Fin de saison et surplus des fêtes.** Après Noël, les invendus et retours de décorations, de sapins artificiels et de nettoyeurs de tapis repartent en liquidation : [sapins de Noël artificiels](/lot/christmas-trees-pallet), [nettoyeurs de tapis et décorations des fêtes](/lot/bissell-christmas-mixed-pallet).
+- **Surstock neuf de décoration.** Stock invendu, en général emballé : [bougies parfumées](/lot/yankee-candle-case-pack) en caisse, [tapis décoratifs](/lot/rugs-pallet) et [literie et textiles de maison](/lot/bedding-home-textiles-pallet).
+- **Outillage et motorisé d'extérieur.** Tondeuses, taille-bordures, souffleurs et nettoyeurs haute pression se trouvent dans la catégorie [outillage](/lots/tools), par exemple la [palette d'équipement motorisé d'extérieur](/lot/toro-ryobi-outdoor-power-pallet).
+
+### Acheter à contre-saison
+
+Le saisonnier se vend mieux quand on l'achète tôt. Les décorations des fêtes reçues en janvier se revendent à l'automne suivant ; le mobilier et les accessoires de terrasse achetés en fin d'été repartent au printemps. Prévoyez donc l'entreposage : des boîtes de sapins et de décorations prennent beaucoup de place pendant des mois. Pour un premier achat, une [caisse](/lots?type=casepack) ou une seule palette permet de tester votre clientèle avant de passer à plusieurs [palettes](/lots?type=pallet).
+
+### Vérifier chaque article avant de le revendre
+
+1. **Pièces et quincaillerie :** pieds de sapin, vis de meubles de terrasse, télécommandes, filtres et accessoires sont souvent absents des retours.
+2. **Fonctionnement :** guirlandes lumineuses, ventilateurs et aspirateurs se testent sur une prise avant la mise en vente.
+3. **Rappels :** vérifiez les numéros de modèle sur le site des rappels de Santé Canada ou sur cpsc.gov aux États-Unis.
+4. **Classement honnête :** neuf, boîte ouverte, usagé fonctionnel ou pour pièces.
+
+### Revendre au Québec et ailleurs au Canada
+
+Nous livrons dans toutes les provinces, avec des prix en CAD ou en USD. Au Québec, l'étiquetage et les emballages destinés aux consommateurs doivent être offerts en français ; les produits électriques vendus au Canada doivent porter une marque de certification reconnue. Notre [guide d'achat pour le Québec](/guides/buying-liquidation-lots-quebec) explique le passage de la frontière et les taxes (TPS/TVQ), et la page [Canada](/canada) résume la livraison. Chaque fiche décrit le contenu habituel du lot ; le contenu réel et l'état varient d'un lot à l'autre. Pour plusieurs lots ou une livraison au Canada, [demandez une soumission](/order-list?mode=quote).`,
+      faqHeading: "Lots maison et saisonniers : questions fréquentes",
+      faq: [
+        ["Ces lots proviennent-ils d'une chaîne de rénovation précise ?", "Chaque fiche indique la provenance et l'état annoncés (retours clients, surstock neuf ou état mixte), mais le contenu exact varie d'un lot à l'autre. Les noms de détaillants et de marques décrivent la provenance ou le contenu ; nous ne sommes affiliés à aucune de ces entreprises."],
+        ["Ces lots sont-ils vendus aux enchères ?", "Non. « Auction » ne fait partie que de notre nom. Chaque lot a un prix fixe : vous l'ajoutez à votre liste de commande, puis vous commandez ou demandez une soumission, sans enchères."],
+        ["Quand acheter des décorations de Noël et des articles de terrasse ?", "À contre-saison : les décorations et sapins après les fêtes, la terrasse et l'extérieur en fin d'été. Vous aurez la marchandise en main pour le début de la saison suivante, à condition d'avoir l'espace d'entreposage nécessaire."],
+        ["L'état des articles retournés est-il garanti ?", "Non. Les lots sont vendus tels que décrits sur leur fiche. Dans les retours clients, certains articles sont comme neufs et d'autres incomplets ou à réparer : testez et classez chaque article avant de fixer votre prix. Notre page retours explique les réclamations à l'arrivée."],
+        ["Livrez-vous les palettes maison et saisonnier au Québec ?", "Oui, dans tout le Québec et dans toutes les provinces et territoires, avec des prix en CAD ou en USD. Prévoyez le dédouanement, la TPS et la TVQ ; demandez une soumission et nous confirmons le total livré avant le paiement."],
+        ["Sans quai de chargement, comment recevoir une palette ?", "Demandez une livraison avec hayon élévateur (liftgate) dans votre soumission. Inspectez la palette et notez tout dommage sur le bon de livraison avant de le signer."],
+      ],
+    },
+  },
 };

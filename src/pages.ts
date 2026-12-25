@@ -139,7 +139,7 @@ export const lots = (t: T, url: URL) => { const f = pickFilters(url); return lis
 // <title> for category pages where Search Console shows what buyers actually type (h1 stays the short category name).
 const CAT_TITLE: Partial<Record<T["lang"], Partial<Record<CatSlug, string>>>> = {
   en: { phones: "Bulk iPhone & Phone Lots", electronics: "Electronics Pallets & Gaming Lots", apparel: "Clothing & Shoe Liquidation Pallets", beauty: "Health & Beauty Liquidation Lots", appliances: "Appliance Liquidation Pallets & Lots" },
-  fr: { phones: "Lots de téléphones et iPhone", tools: "Lots d'outils de liquidation" },
+  fr: { phones: "Lots de téléphones et iPhone", tools: "Lots d'outils de liquidation", home: "Liquidation maison et saisonnier" },
   es: { phones: "Lotes de celulares y iPhone", appliances: "Lotes de electrodomésticos", tools: "Lotes de herramientas eléctricas" },
 };
 export function category(t: T, slug: string, url: URL): Page | null {
