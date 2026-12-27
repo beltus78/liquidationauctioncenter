@@ -169,3 +169,8 @@ Guides already published (don't repeat these topics):
 - SERP/competitors: no French-language buyer content for this query — French results are Kijiji listings and retailer product pages; English results are B-Stock/Closo/Direct Liquidation retailer-named return posts. Product gaps: possible later quote-only lots — patio furniture & outdoor décor pallet, holiday lights & décor gaylord.
 - Sheet rows triaged: SD 77 and SD 186 rejected (wrong market / no action).
 - Next ideas: CW 109 EN guide on home-improvement & seasonal returns lots (brand-neutral); SD 75 + CW 108 Canada truckload section on /en|fr/truckloads ("camion complet"); SD 183 outdoor power equipment on /lots/tools; SD 181/CW 110 dimensions table + FAQ on the lot-sizes guide; SD 185/CW 61 Spanish phones.
+
+## 2026-12-28 — Site check (deep)
+- `npm run check` passes. Local crawl (wrangler dev): all 134 sitemap-en URLs + 40 random fr/es URLs, 1,225 internal links/images + hreflang targets — all 200, one h1, titles ≤65 and unique, descriptions 100–170, canonical/hreflang/og/JSON-LD OK (no Product without offers), img alt present, robots + sitemaps valid XML, no placeholders. Filtered/sorted /lots and /truckloads views noindex as intended. GA4 G-M839T153TN, __leadEvents and __waTrack blocks intact. "Bidding" only appears as negations ("no bidding").
+- Live: all 360 sitemap URLs 200 (max 0.46 s); 80 random URLs pass the page checks (828 links/hreflang targets 200); / → 302 /en/ (language redirect), robots/sitemap 200 < 0.3 s; http, http://www and https://www → https apex in one 301; HSTS, nosniff, X-Frame-Options present; no mixed content; lots/quote/contact 200; GA4 in live HTML; TLS valid to 2027-01-22 (Cloudflare auto-renew — recheck next run).
+- No fixes needed; no page changes.
