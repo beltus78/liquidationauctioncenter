@@ -249,7 +249,7 @@ export function orderList(t: T): Page {
   const payNames = Object.fromEntries([...PAY_US, ...PAY_CA].map((p) => [p, tk(t, `pay:${p}`)]));
   return {
     t, path: "/order-list", title: t.listTitle, description: t.listTitle, noindex: true,
-    scriptData: { lots: lotsData, pay: { US: PAY_US, CA: PAY_CA }, payNames, wireOver: WIRE_ONLY_OVER_USD, rate: CAD_RATE, wireLimit: money(toCur(WIRE_ONLY_OVER_USD, t.cur), t), regions: { US: US_STATES, CA: CA_PROV }, labels: { priceOnRequest: t.priceOnRequest, quoteOnlyList: t.quoteOnlyList, region: t.region, regionCa: t.regionCa, zip: t.zip, postal: t.postal, taxId: t.taxId, taxIdCa: t.taxIdCa, submitOrder: t.submitOrder, submitQuote: t.submitQuote } },
+    scriptData: { lots: lotsData, pay: { US: PAY_US, CA: PAY_CA }, payNames, wireOver: WIRE_ONLY_OVER_USD, rate: CAD_RATE, wireLimit: money(toCur(WIRE_ONLY_OVER_USD, t.cur), t), regions: { US: US_STATES, CA: CA_PROV }, labels: { priceOnRequest: t.priceOnRequest, quoteOnlyList: t.quoteOnlyList, region: t.region, regionCa: t.regionCa, zip: t.zip, postal: t.postal, taxId: t.taxId, taxIdCa: t.taxIdCa, submitOrder: t.submitOrder, submitQuote: t.submitQuote, notes: t.notes, notesPh: t.notesPh, lookingFor: t.lookingFor, lookingForPh: t.lookingForPh } },
     body: `<section class="wrap page-head"><h1 class="h-xl">${esc(t.listTitle)}</h1></section>
 <section class="wrap checkout">
 <div class="co-list"><div data-list></div><p class="empty" data-empty hidden>${esc(t.listEmpty)} <a class="ul" href="${link(t.lang, "/lots")}">${esc(t.listEmptyCta)} →</a></p>
@@ -258,26 +258,27 @@ export function orderList(t: T): Page {
 <fieldset><legend>${esc(t.modeTitle)}</legend><div class="modes">
 <label class="mode"><input type="radio" name="mode" value="order" checked><span><b>${esc(t.modeOrder)}</b><small>${esc(t.modeOrderD)}</small></span></label>
 <label class="mode"><input type="radio" name="mode" value="quote"><span><b>${esc(t.modeQuote)}</b><small>${esc(t.modeQuoteD)}</small></span></label></div></fieldset>
+<p class="small note" data-nolist hidden>${esc(t.quoteNoList)}</p>
 <fieldset><legend>${esc(t.yourDetails)}</legend><div class="fgrid">
 <label>${esc(t.fullName)} *<input name="fullName" required autocomplete="name" maxlength="120"></label>
-<label>${esc(t.company)} *<input name="company" required autocomplete="organization" maxlength="160"></label>
 <label>${esc(t.email)} *<input name="email" type="email" required autocomplete="email" maxlength="200"></label>
-<label>${esc(t.phone)} *<input name="phone" type="tel" required autocomplete="tel" maxlength="40"></label>
-<label>${esc(t.buyerType)} *<select name="buyerType" required><option value="reseller">${esc(t.buyerReseller)}</option><option value="bin">${esc(t.buyerBin)}</option><option value="export">${esc(t.buyerExport)}</option><option value="other">${esc(t.buyerOther)}</option></select></label>
+<label>${esc(t.phone)}<span data-star> *</span><input name="phone" type="tel" required data-oreq autocomplete="tel" maxlength="40"></label>
+<label>${esc(t.company)}<span data-star> *</span><input name="company" required data-oreq autocomplete="organization" maxlength="160"></label>
+<label>${esc(t.buyerType)}<select name="buyerType"><option value="reseller">${esc(t.buyerReseller)}</option><option value="bin">${esc(t.buyerBin)}</option><option value="export">${esc(t.buyerExport)}</option><option value="other">${esc(t.buyerOther)}</option></select></label>
 <label><span data-taxlabel>${esc(t.taxId)}</span><input name="taxId" maxlength="40"></label></div></fieldset>
+<label class="span2"><span data-noteslabel>${esc(t.notes)}</span><textarea name="notes" rows="3" maxlength="2000" placeholder="${esc(t.notesPh)}" data-notes></textarea></label>
 <fieldset><legend>${esc(t.delivery)}</legend><div class="fgrid">
 <label>${esc(t.country)} *<select name="country" required data-country><option value="US">${esc(t.usa)}</option><option value="CA"${t.cur === "CAD" ? " selected" : ""}>${esc(t.canada)}</option></select></label>
 <label><span><span data-regionlabel>${esc(t.region)}</span> *</span><select name="region" required data-region>${opts(US_STATES)}</select></label>
-<label class="span2">${esc(t.address)} *<input name="address" required autocomplete="street-address" maxlength="300"></label>
-<label>${esc(t.city)} *<input name="city" required autocomplete="address-level2" maxlength="100"></label>
-<label><span><span data-ziplabel>${esc(t.zip)}</span> *</span><input name="postal" required autocomplete="postal-code" maxlength="12"></label>
-<label class="span2">${esc(t.deliveryType)} *<select name="deliveryType" required><option value="dock">${esc(t.dlvDock)}</option><option value="liftgate">${esc(t.dlvLiftgate)}</option><option value="residential">${esc(t.dlvResidential)}</option><option value="pickup">${esc(t.dlvPickup)}</option></select></label></div></fieldset>
+<label class="span2">${esc(t.address)}<span data-star> *</span><input name="address" required data-oreq autocomplete="street-address" maxlength="300"></label>
+<label>${esc(t.city)}<span data-star> *</span><input name="city" required data-oreq autocomplete="address-level2" maxlength="100"></label>
+<label><span><span data-ziplabel>${esc(t.zip)}</span><span data-star> *</span></span><input name="postal" required data-oreq autocomplete="postal-code" maxlength="12"></label>
+<label class="span2">${esc(t.deliveryType)}<select name="deliveryType"><option value="dock">${esc(t.dlvDock)}</option><option value="liftgate">${esc(t.dlvLiftgate)}</option><option value="residential">${esc(t.dlvResidential)}</option><option value="pickup">${esc(t.dlvPickup)}</option></select></label></div></fieldset>
 <fieldset><legend>${esc(t.payment)}</legend><div class="fgrid">
-<label>${esc(t.payMethod)} *<select name="payment" required data-pay></select></label>
-<label>${esc(t.payBy)} *<input name="payBy" type="date" required min="${today}" max="${max}" value="${today}"><small>${esc(t.payByHelp)}</small></label></div>
+<label>${esc(t.payMethod)}<span data-star> *</span><select name="payment" required data-pay></select></label>
+<label>${esc(t.payBy)}<span data-star> *</span><input name="payBy" type="date" required min="${today}" max="${max}" value="${today}"><small>${esc(t.payByHelp)}</small></label></div>
 <p class="small note" data-wirenote hidden></p><p class="small muted">🔒 ${esc(t.payNote)}</p></fieldset>
-<label class="span2">${esc(t.notes)}<textarea name="notes" rows="3" maxlength="2000" placeholder="${esc(t.notesPh)}"></textarea></label>
-<label class="agree"><input type="checkbox" name="agree" required> <span>${esc(t.agree)} <a class="ul" href="${link(t.lang, "/terms")}" target="_blank">${esc(t.termsTitle)}</a></span></label>
+<label class="agree" data-agree><input type="checkbox" name="agree" required data-oreq> <span>${esc(t.agree)} <a class="ul" href="${link(t.lang, "/terms")}" target="_blank">${esc(t.termsTitle)}</a></span></label>
 <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
 <button class="btn btn-brass btn-wide" type="submit" data-submit>${esc(t.submitOrder)}</button><p class="form-msg" data-msg role="status"></p>
 </form></section>`,

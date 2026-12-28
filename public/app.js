@@ -92,7 +92,7 @@
 
     var sumEl = $("[data-sum]"), emptyEl = $("[data-empty]"), subEl = $("[data-subtotal]");
     var countrySel = $("[data-country]"), regionSel = $("[data-region]"), paySel = $("[data-pay]"), wireNote = $("[data-wirenote]");
-    var subtotal = 0, quoteOnly = false;
+    var subtotal = 0, quoteOnly = false, noList = false;
     var POR = (D.labels && D.labels.priceOnRequest) || "Price on request";
     function render() {
       var c = get(), slugs = Object.keys(c).filter(function (s) { return D.lots[s]; });
@@ -103,7 +103,8 @@
         return '<div class="line"><a href="' + l.url + '"><img src="' + l.img + '" alt="" width="72" height="54"></a><div><a href="' + l.url + '"><b>' + esc(l.n) + '</b></a><br><span class="small muted">' + (T.lot || "Lot") + " " + l.no + (priced ? " · ~" + l.u.toLocaleString(LOC) + " " + esc(l.uw) + " · " + money(l.p) : " · " + esc(POR)) +
           '</span></div><input type="number" min="1" max="20" value="' + q + '" data-q="' + s + '" aria-label="Qty"><div class="line-r"><b>' + (priced ? money(l.p * q) : esc(POR)) + '</b><button type="button" class="x" data-rm="' + s + '" aria-label="' + esc(T.remove || "Remove") + '">×</button></div></div>';
       }).join("");
-      emptyEl.hidden = slugs.length > 0; sumEl.hidden = !slugs.length; form.hidden = !slugs.length;
+      // The form stays usable with an empty list: it becomes a quote request with a free-text "what are you looking for".
+      emptyEl.hidden = slugs.length > 0; sumEl.hidden = !slugs.length; noList = !slugs.length;
       subEl.textContent = money(subtotal) + (quoteOnly ? " + " + POR : "");
       quoteMode();
       payments(); count();
@@ -128,12 +129,23 @@
     function quoteMode() {
       var orderR = $('input[name="mode"][value="order"]', form);
       if (!orderR) return;
-      orderR.disabled = quoteOnly;
-      if (quoteOnly && form.mode.value !== "quote") { form.mode.value = "quote"; if (typeof modeLabel === "function") modeLabel(); }
+      orderR.disabled = quoteOnly || noList;
+      if ((quoteOnly || noList) && form.mode.value !== "quote") form.mode.value = "quote";
       if (!qNote) { qNote = document.createElement("p"); qNote.className = "small note"; orderR.closest("fieldset").appendChild(qNote); }
       qNote.textContent = (D.labels && D.labels.quoteOnlyList) || ""; qNote.hidden = !quoteOnly;
+      var nl = $("[data-nolist]", form); if (nl) nl.hidden = !noList;
+      modeLabel();
     }
-    function modeLabel() { $("[data-submit]").textContent = form.mode.value === "quote" ? D.labels.submitQuote : D.labels.submitOrder; }
+    // Quote requests need only name, email, country/region and what they want; orders keep the full checkout fields.
+    function modeLabel() {
+      var q = form.mode.value === "quote", lb = D.labels;
+      $("[data-submit]").textContent = q ? lb.submitQuote : lb.submitOrder;
+      $$("[data-oreq]", form).forEach(function (i) { i.required = !q; });
+      $$("[data-star]", form).forEach(function (s) { s.hidden = q; });
+      var ag = $("[data-agree]", form); if (ag) ag.hidden = q;
+      var notes = $("[data-notes]", form), nlab = $("[data-noteslabel]", form), need = q && noList;
+      if (notes && lb.lookingFor) { notes.required = need; notes.placeholder = need ? lb.lookingForPh : lb.notesPh; nlab.textContent = need ? lb.lookingFor + " *" : lb.notes; }
+    }
 
     var cc = cookie("cc"), rc = cookie("rc");
     if (cc === "CA" || cc === "US") countrySel.value = cc;

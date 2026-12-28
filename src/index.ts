@@ -147,6 +147,8 @@ const frGuideUrls = () => GUIDES.filter((g) => guideFr(g.slug)).map((g) => `<url
 class UserError extends Error {}
 const MSG = {
   required: { en: "Please fill in all required fields.", fr: "Veuillez remplir tous les champs obligatoires.", es: "Complete todos los campos obligatorios." },
+  requiredF: { en: "Please fill in: {f}.", fr: "Veuillez remplir : {f}.", es: "Complete: {f}." },
+  need: { en: "Tell us what you're looking for, or add lots to your list.", fr: "Dites-nous ce que vous recherchez, ou ajoutez des lots à votre liste.", es: "Díganos qué busca o agregue lotes a su lista." },
   long: { en: "One of the fields is too long.", fr: "Un des champs est trop long.", es: "Uno de los campos es demasiado largo." },
   email: { en: "Please enter a valid email address.", fr: "Veuillez entrer une adresse courriel valide.", es: "Introduzca un correo electrónico válido." },
   region: { en: "Please choose your state or province.", fr: "Veuillez choisir votre province ou État.", es: "Elija su estado o provincia." },
@@ -161,13 +163,14 @@ type Msg = keyof typeof MSG;
 
 function validator(lang: Lang) {
   const fail = (k: Msg) => { throw new UserError(MSG[k][lang]); };
-  const str = (v: unknown, max: number, required = true) => {
+  // label: the field name shown to the buyer when it is missing (clearer than "fill in all required fields").
+  const str = (v: unknown, max: number, required = true, label?: string) => {
     const s = typeof v === "string" ? v.trim() : "";
-    if (required && !s) fail("required");
+    if (required && !s) { if (label) throw new UserError(MSG.requiredF[lang].replace("{f}", label.replace(/\s*\(.*\)\s*$/, ""))); fail("required"); }
     if (s.length > max) fail("long");
     return s;
   };
-  const email = (v: unknown) => { const s = str(v, 200).toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) fail("email"); return s; };
+  const email = (v: unknown, label?: string) => { const s = str(v, 200, true, label).toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) fail("email"); return s; };
   return { fail, str, email };
 }
 const ymd = (d: Date) => d.toISOString().slice(0, 10);
@@ -186,22 +189,28 @@ async function order(req: Request, env: Env) {
     lang = langOf(d);
     if (d["website"]) return json({ ok: true, orderNumber: "LAC-OK" }); // bot trap
     const v = validator(lang);
+    const t0 = strings(lang, "USD");
+    // Quote requests only need name, email, country/region and what they want (lots in the list or a free-text request).
+    // Orders keep the full checkout requirements (address, phone, payment, terms).
+    const isQ = d["mode"] === "quote";
     const country = v.str(d["country"], 2) === "CA" ? "CA" : "US";
     const o = {
-      mode: d["mode"] === "quote" ? "quote" : "order",
-      full_name: v.str(d["fullName"], 120), company: v.str(d["company"], 160), email: v.email(d["email"]), phone: v.str(d["phone"], 40),
+      mode: isQ ? "quote" : "order",
+      full_name: v.str(d["fullName"], 120, true, t0.fullName), company: v.str(d["company"], 160, !isQ, t0.company), email: v.email(d["email"], t0.email), phone: v.str(d["phone"], 40, !isQ, t0.phone),
       buyer_type: ["reseller", "bin", "export", "other"].includes(String(d["buyerType"])) ? String(d["buyerType"]) : "other",
       tax_id: v.str(d["taxId"], 40, false) || null,
-      country, region: v.str(d["region"], 3), address: v.str(d["address"], 300), city: v.str(d["city"], 100), postal: v.str(d["postal"], 12).toUpperCase(),
+      country, region: v.str(d["region"], 3, true, country === "CA" ? t0.regionCa : t0.region), address: v.str(d["address"], 300, !isQ, t0.address), city: v.str(d["city"], 100, !isQ, t0.city), postal: v.str(d["postal"], 12, !isQ, country === "CA" ? t0.postal : t0.zip).toUpperCase(),
       delivery_type: ["dock", "liftgate", "residential", "pickup"].includes(String(d["deliveryType"])) ? String(d["deliveryType"]) : "dock",
-      payment: v.str(d["payment"], 10) as PayMethod, pay_by: v.str(d["payBy"], 10), notes: v.str(d["notes"], 2000, false) || null,
+      payment: v.str(d["payment"], 10, !isQ, t0.payMethod) as PayMethod, pay_by: v.str(d["payBy"], 10, !isQ, t0.payBy), notes: v.str(d["notes"], 2000, false) || null,
       currency: d["cur"] === "CAD" ? "CAD" : "USD" as Cur,
     };
-    if (!d["agree"]) v.fail("agree");
+    if (!isQ && !d["agree"]) v.fail("agree");
     if (!(country === "CA" ? CA_PROV : US_STATES).includes(o.region)) v.fail("region");
-    if (!validPayBy(o.pay_by)) v.fail("payBy");
+    if (!validPayBy(o.pay_by)) { if (isQ) o.pay_by = ymd(new Date()); else v.fail("payBy"); }
     const raw = Array.isArray(d["items"]) ? (d["items"] as { slug: unknown; qty: unknown }[]) : [];
-    if (!raw.length || raw.length > 100) v.fail("empty");
+    if (raw.length > 100) v.fail("item");
+    // A quote may come with no lots at all, as long as the buyer says what they want in the notes.
+    if (!raw.length && !(isQ && o.notes)) v.fail(isQ ? "need" : "empty");
     const items = raw.map((i) => {
       const l = BY_SLUG.get(String(i.slug)); const qty = Math.floor(Number(i.qty));
       if (!l || !(qty >= 1 && qty <= 20)) v.fail("item");
@@ -210,7 +219,9 @@ async function order(req: Request, env: Env) {
     // Price-on-request lots can only be quoted, never ordered.
     if (o.mode === "order" && items.some((i) => i.unit_price_usd === null)) v.fail("quoteOnly");
     const subtotal_usd = items.reduce((s, l) => s + l.line_usd, 0);
-    if (!allowedPay(country, subtotal_usd).includes(o.payment)) v.fail("pay");
+    const okPay = allowedPay(country, subtotal_usd);
+    // Quotes: payment is optional; keep the buyer's choice if valid, else the first method allowed (the DB needs one; the owner confirms it with the quote).
+    if (!okPay.includes(o.payment)) { if (isQ) o.payment = okPay[0]!; else v.fail("pay"); }
 
     const order_number = `LAC-${ymd(new Date()).slice(2).replace(/-/g, "")}-${crypto.getRandomValues(new Uint32Array(1))[0]!.toString(36).slice(0, 5).toUpperCase()}`;
     await env.DB.prepare(`INSERT INTO orders (id, order_number, mode, lang, currency, full_name, company, email, phone, buyer_type, tax_id, country, region, address, city, postal, delivery_type, payment, pay_by, notes, items, subtotal_usd)
@@ -220,17 +231,17 @@ async function order(req: Request, env: Env) {
     const t = strings(lang, o.currency);
     const isQuote = o.mode === "quote";
     const m = (usd: number) => money(toCur(usd, o.currency), t);
-    const table = `<table cellpadding="6" style="border-collapse:collapse;font-size:14px;width:100%">${items.map((l) => `<tr style="border-bottom:1px solid #E7DFC9"><td>${esc(t.lot)} ${l.no}</td><td>${esc(BY_SLUG.get(l.slug)!.title[lang])}</td><td>× ${l.qty}</td><td align="right">${esc(l.unit_price_usd === null ? t.priceOnRequest : m(l.line_usd))}</td></tr>`).join("")}</table>
+    const table = !items.length ? "" : `<table cellpadding="6" style="border-collapse:collapse;font-size:14px;width:100%">${items.map((l) => `<tr style="border-bottom:1px solid #E7DFC9"><td>${esc(t.lot)} ${l.no}</td><td>${esc(BY_SLUG.get(l.slug)!.title[lang])}</td><td>× ${l.qty}</td><td align="right">${esc(l.unit_price_usd === null ? t.priceOnRequest : m(l.line_usd))}</td></tr>`).join("")}</table>
 <p><b>${esc(t.subtotal)}:</b> ${esc(m(subtotal_usd))}${items.some((i) => i.unit_price_usd === null) ? ` + ${esc(t.priceOnRequest)}` : ""}${o.currency === "CAD" ? ` (${esc(money(subtotal_usd, { ...t, cur: "USD" }))} USD)` : ""}<br><span style="color:#5B6B60">${esc(t.freightLater)}</span></p>`;
     const rows: [string, unknown][] = [["Number", order_number], ["Type", isQuote ? "QUOTE REQUEST" : "ORDER"], ["Name", o.full_name], ["Company", o.company], ["Email", o.email], ["Phone", o.phone],
-      ["Buyer type", o.buyer_type], [country === "CA" ? "GST/HST no." : "Resale / tax ID", o.tax_id], ["Ship to", `${o.address}, ${o.city}, ${o.region} ${o.postal}, ${country}`], ["Delivery", o.delivery_type],
-      ["Payment", tk(strings("en", "USD"), `pay:${o.payment}`)], ["Will pay by", o.pay_by], ["Currency shown", o.currency], ["Notes", o.notes], ["Site language", lang]];
+      ["Buyer type", o.buyer_type], [country === "CA" ? "GST/HST no." : "Resale / tax ID", o.tax_id], ["Ship to", [o.address, o.city, `${o.region} ${o.postal}`.trim(), country].filter(Boolean).join(", ")], ["Delivery", o.delivery_type],
+      ["Payment", tk(strings("en", "USD"), `pay:${o.payment}`)], ["Will pay by", o.pay_by], ["Currency shown", o.currency], [items.length ? "Notes" : "Looking for", o.notes], ["Site language", lang]];
     const pay = PAY_DETAILS[o.payment];
     const payBlock = `<div style="background:#F3ECDB;border-left:4px solid #C9A24E;padding:14px 16px;margin:18px 0"><p style="margin:0 0 6px"><b>${esc(t.payment)}: ${esc(tk(t, `pay:${o.payment}`))}</b> · ${esc(t.payBy)} ${esc(o.pay_by)}</p>
 ${pay.lines.map((x) => `<p style="margin:0 0 4px">${esc(x)}</p>`).join("")}<p style="margin:8px 0 0;font-size:13px">${esc(PAY_REF[lang].replace("{n}", order_number))}</p>
 <p style="margin:6px 0 0;font-size:13px">${esc(PAY_WAIT[lang])}</p></div>`;
     await Promise.all([
-      sendEmail(env, env.SALES_EMAIL, `${isQuote ? "Quote request" : "New order"} ${order_number} — ${o.company} (${o.region}, ${country}) ${money(subtotal_usd, strings("en", "USD"))}${items.some((i) => i.unit_price_usd === null) ? " + price on request" : ""}`, mail(isQuote ? "New quote request" : "New order", fields(rows) + table), o.email),
+      sendEmail(env, env.SALES_EMAIL, `${isQuote ? "Quote request" : "New order"} ${order_number} — ${o.company || o.full_name} (${o.region}, ${country}) ${items.length ? money(subtotal_usd, strings("en", "USD")) : "no lots listed, see notes"}${items.some((i) => i.unit_price_usd === null) ? " + price on request" : ""}`, mail(isQuote ? "New quote request" : "New order", fields(rows) + table), o.email),
       sendEmail(env, o.email, `${t.thanksTitle} — ${order_number} · ${SITE.name}`, mail(t.thanksTitle, `<p>${esc((isQuote ? t.thanksQuote : t.thanksOrder).replace("{n}", order_number))}</p>${table}${payBlock}`, lang), env.SALES_EMAIL),
     ]);
     return json({ ok: true, orderNumber: order_number, mode: o.mode });

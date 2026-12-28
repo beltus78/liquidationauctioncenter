@@ -88,7 +88,7 @@ ${pg.noindex ? `<meta name="robots" content="noindex,follow">` : `<link rel="can
 ${VERIFY.google ? `<meta name="google-site-verification" content="${esc(VERIFY.google)}">` : ""}${VERIFY.bing ? `<meta name="msvalidate.01" content="${esc(VERIFY.bing)}">` : ""}
 <meta name="theme-color" content="#0E2219"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=5">
+<link rel="stylesheet" href="/styles.css?v=7">
 <script async src="https://www.googletagmanager.com/gtag/js?id=${ADS.id}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ADS.id}');gtag('config','G-M839T153TN');${pg.path === "/thanks" ? `gtag('event','conversion',{send_to:'${ADS.quote}',value:1.0,currency:'USD'});` : ""}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(a)gtag('event','conversion',{send_to:'${ADS.whatsapp}',value:1.0,currency:'USD'});},true);</script>
 ${(pg.jsonLd ?? []).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("")}
@@ -117,9 +117,9 @@ ${SITE.whatsapp ? `<a class="hd-wa" href="${waUrl(t)}" target="_blank" rel="noop
 <p class="small ft-pay">${esc(t.weAccept)}: ${[...new Set([...PAY_US, ...PAY_CA])].map((m) => esc(tk(t, `pay:${m}`))).join(" · ")}</p>
 <p class="small ft-tm">${esc(t.tmNote)}</p>
 <p class="small ft-copy">© ${new Date().getUTCFullYear()} ${SITE.company}. ${esc(t.rights)}</p></div></footer>
-${SITE.whatsapp ? `<a class="wa" href="${waUrl(t)}" target="_blank" rel="noopener" aria-label="${esc(t.waChat)}">${WA_ICON}<span>${esc(t.waChat)}</span></a>` : ""}
+${/^\/(order-list|thanks|contact)$/.test(pg.path) ? "" : `<a class="qfab" href="${link(L, "/order-list")}?mode=quote">${esc(t.ctaQuote)}</a>`}${SITE.whatsapp ? `<a class="wa" href="${waUrl(t)}" target="_blank" rel="noopener" aria-label="${esc(t.waChat)}">${WA_ICON}<span>${esc(t.waChat)}</span></a>` : ""}
 <script>window.__T=${JSON.stringify(clientT)};window.__L=${JSON.stringify(L)};window.__CUR=${JSON.stringify(t.cur)};window.__LOCALE=${JSON.stringify(t.locale)};${pg.scriptData ? `window.__D=${JSON.stringify(pg.scriptData).replace(/</g, "\\u003c")};` : ""}</script>
-<script src="/app.js?v=6" defer></script><script src="/motion.js?v=1" defer></script>
+<script src="/app.js?v=7" defer></script><script src="/motion.js?v=1" defer></script>
 </body></html>`;
 }
 
