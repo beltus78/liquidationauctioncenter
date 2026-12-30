@@ -1,4 +1,4 @@
-import { BY_SLUG, CAD_RATE, CATS, CA_PROV, CONDS, FEATURED, LOTS, MAX_PAY_DAYS, PAY_CA, PAY_US, SITE, SOURCES, TYPES, US_STATES, WIRE_ONLY_OVER_USD, isPriced, toCur, type CatSlug, type Lot } from "./catalog";
+import { BY_SLUG, CAD_RATE, CATS, CA_PROV, CONDS, FEATURED, FREE_SHIP_STATES, HANDLING_DAYS, LOTS, LTL_TRANSIT_DAYS, MAX_PAY_DAYS, PAY_CA, PAY_US, SITE, SOURCES, TYPES, US_STATES, WIRE_ONLY_OVER_USD, googleCond, isPriced, toCur, type CatSlug, type Lot } from "./catalog";
 import { ABOUT, FAQ, HOW, PRIVACY, RETURNS, SHIPPING, TERMS } from "./content";
 import { esc, link, shown, lotCard, lotName, lotTitle, price, unitWord, cpu, countIn, type Page, waBtn, waUrl, WA_ICON } from "./html";
 import { fill, money, num, tk, type T } from "./i18n";
@@ -162,6 +162,15 @@ export function category(t: T, slug: string, url: URL): Page | null {
 export const truckloads = (t: T, url: URL) => listing(t, "/truckloads", t.sizeTruckload, t.sizeTruckloadD, { ...pickFilters(url), type: "truckload" }, undefined, "truckload");
 
 // ---------- lot page ----------
+const days = ([min, max]: readonly [number, number]) => ({ "@type": "QuantitativeValue", minValue: min, maxValue: max, unitCode: "DAY" });
+/** Free shipping in the contiguous US (see /shipping); everywhere else is quoted, so it isn't listed. */
+const shippingLd = (l: Lot) => ({
+  "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "USD" },
+  shippingDestination: { "@type": "DefinedRegion", addressCountry: "US", addressRegion: FREE_SHIP_STATES },
+  deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: days(HANDLING_DAYS), ...(l.type === "truckload" ? {} : { transitTime: days(LTL_TRANSIT_DAYS) }) },
+});
+/** All sales are final (see /returns): arrival claims are the only exception. */
+const returnsLd = (t: T) => ({ "@type": "MerchantReturnPolicy", applicableCountry: ["US", "CA"], returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted", merchantReturnLink: SITE.url + link(t.lang, "/returns") });
 function lotDescription(t: T, l: Lot) {
   const items = l.items[t.lang];
   const list = items.slice(0, -1).join(", ") + ({ en: " and ", fr: " et ", es: " y " })[t.lang] + items[items.length - 1];
@@ -195,7 +204,7 @@ export function lot(t: T, slug: string): Page | null {
     t, path: `/lot/${l.slug}`, title, rawTitle: title.length > 36, description: clip(desc), image: `${SITE.url}${l.img}-md.webp`,
     jsonLd: [org(), crumbs(t, [[t.navLots, "/lots"], [tk(t, `cat:${l.cat}`), `/lots/${l.cat}`], [`${t.lot} ${l.no}`, `/lot/${l.slug}`]]),
       { "@context": "https://schema.org", "@type": "Product", name: title, sku: `LAC-${l.no}`, image: [l.img, ...Array.from({ length: l.gallery }, (_, i) => `${l.img}-g${i + 1}`)].map((b) => `${SITE.url}${b}-md.webp`), description: desc, category: tk(t, `cat:${l.cat}`),
-        offers: { "@type": "Offer", price: usdPrice, priceCurrency: "USD", availability: "https://schema.org/InStock", itemCondition: l.cond === "overstock" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition", url: SITE.url + link(t.lang, `/lot/${l.slug}`), seller: { "@type": "Organization", name: SITE.name } } }],
+        offers: { "@type": "Offer", price: usdPrice, priceCurrency: "USD", availability: "https://schema.org/InStock", itemCondition: googleCond(l) === "new" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition", url: SITE.url + link(t.lang, `/lot/${l.slug}`), seller: { "@type": "Organization", name: SITE.name }, shippingDetails: shippingLd(l), hasMerchantReturnPolicy: returnsLd(t) } }],
     body: `<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="${link(t.lang, "/lots")}">${esc(t.navLots)}</a> / <a href="${link(t.lang, `/lots/${l.cat}`)}">${esc(tk(t, `cat:${l.cat}`))}</a> / <span>${esc(t.lot)} ${l.no}</span></nav>
 <section class="wrap pdp">
 <div class="pdp-media"><figure class="pdp-img"><img src="${l.img}-md.webp" alt="${esc(title)}" width="960" height="720" fetchpriority="high" data-main><span class="tag tag-lg">${esc(t.lot)} ${l.no}</span></figure>${l.gallery ? `<div class="thumbs" data-thumbs>${[l.img, ...Array.from({ length: l.gallery }, (_, i) => `${l.img}-g${i + 1}`)].map((b, i) => `<button type="button" data-src="${b}-md.webp"${i ? "" : ' aria-current="true"'} aria-label="${esc(t.photo)} ${i + 1}"><img src="${b}-sm.webp" alt="" width="120" height="90" loading="lazy"></button>`).join("")}</div>` : ""}</div>

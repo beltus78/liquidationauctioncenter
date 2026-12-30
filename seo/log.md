@@ -180,3 +180,9 @@ Guides already published (don't repeat these topics):
 - Quote mode now needs only name, email, country/state (prefilled) and either lots in the list or a free-text "What are you looking for?" (EN/FR/ES). Phone/WhatsApp, company, address, city, ZIP, payment, pay-by and terms are optional for quotes; orders keep the full checkout. Worker validation matches (`src/index.ts`), missing fields are named in the error message. Stored columns unchanged ('' for skipped text, default payment kept for quotes).
 - Phones: compact "Request a quote" pill next to the floating WhatsApp button (not on order-list/thanks/contact). Fixed sideways scroll/zoom-out on phones (hero photos, FR/ES footer) and the "Lot ####" tag jumping to the page top on lot pages.
 - Paid social: 147 of 153 "fb" sessions land on /en (home); first screen shows Browse + Request a quote + WhatsApp.
+
+## 2026-12-30 — Google Merchant Center readiness (owner request)
+- Product JSON-LD on the 75 priced lots (EN/FR/ES): added `shippingDetails` (free to the 48 contiguous states + DC; handling 2–5 and LTL transit 2–7 business days as on /shipping; truckloads have no transit range because they are scheduled) and `hasMerchantReturnPolicy` (returns not permitted, link to /returns).
+- Feed `/feeds/google-us.xml` (still 59 lots): added per-state free `shipping`; shelf pulls changed from "new" to "used" to match the lot pages (shared `googleCond` in `src/catalog.ts`); removed `is_bundle` (Google reserves it for bundles with a clear main product).
+- The 14 price-on-request lots deliberately have no Product markup and stay out of the feed. Prices, URLs and visible page text unchanged.
+- Checks: `npm run check` OK; local: all 267 lot pages (89 × 3) and every feed item compared for price, condition and shipping.

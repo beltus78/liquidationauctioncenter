@@ -57,4 +57,11 @@ export function allowedPay(country: "US" | "CA", subtotalUsd: number): PayMethod
 }
 
 export const US_STATES = ["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","PR"];
+/** Free-shipping area: the contiguous US (48 states + DC). Alaska, Hawaii, Puerto Rico and Canada are quoted. */
+export const FREE_SHIP_STATES = US_STATES.filter((s) => !["AK", "HI", "PR"].includes(s));
+/** Business days, as stated on /shipping. Truckload transit is scheduled with the buyer, so it has no published range. */
+export const HANDLING_DAYS = [2, 5] as const;
+export const LTL_TRANSIT_DAYS = [2, 7] as const;
+/** Condition told to Google (feed + Product JSON-LD): only new overstock is "new"; shelf pulls can have opened or worn packaging. */
+export const googleCond = (l: Lot): "new" | "used" => (l.cond === "overstock" ? "new" : "used");
 export const CA_PROV = ["AB","BC","MB","NB","NL","NS","NT","NU","ON","PE","QC","SK","YT"];
