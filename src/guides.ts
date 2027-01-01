@@ -777,6 +777,90 @@ The safest route into consoles is one case pack, a written test routine and a sp
 
 Browse our [liquidation lots](/lots), or [request a quote](/order-list?mode=quote) for PS4 or PS5 console lots delivered anywhere in the US or Canada.`,
   },
+  {
+    slug: "distressed-phone-inventory-triage-liquidation",
+    title: "Distressed Phone Inventory: How to Triage and Liquidate a Returned Phone Lot",
+    seoTitle: "Distressed Phone Inventory: Triage and Liquidation Guide",
+    description: "How to triage distressed phone inventory: sort returned and locked phones into resell, repair, parts and recycle piles, wipe data and pick resale channels.",
+    excerpt: "A lot of returned, locked or damaged phones is only worth what you recover from it. Here is a simple triage system that sorts every unit into resell, repair, parts or recycle, and matches each pile to a resale channel.",
+    published: "2027-01-01",
+    body: `"Distressed" phone inventory is the part of the market most buyers avoid: customer returns that were never tested, phones with cracked glass or tired batteries, units still tied to a previous owner's account, and mixed cartons where iPhones, Galaxy models and no-name Android phones sit side by side. It is also where a reseller with a clear routine can recover real value, because every unit can go somewhere.
+
+This guide is about what happens **after** a phone lot arrives: how to triage it, which pile each unit belongs in, how to clear data safely and where each pile sells. For the checks on a single iPhone (IMEI, Activation Lock, carrier lock, battery health), see our guide to [buying used iPhones in bulk](/guides/buying-used-iphones-in-bulk-reseller-checks); this one builds on it for mixed and damaged stock.
+
+## What makes phone inventory "distressed"
+
+Most distressed phone lots contain some mix of the following:
+
+- **Untested customer returns** — some are like new, some were returned for a real fault.
+- **Cosmetic damage** — cracked screens or back glass, scuffed frames, bent corners.
+- **Account-locked units** — an iPhone still linked to its owner through Find My, or an Android phone asking for the previous Google or Samsung account after a reset.
+- **Battery problems** — low capacity, phones that will not hold a charge, and occasionally swollen batteries.
+- **Managed devices** — phones still enrolled in a company's device management (they show "Remote Management" during setup).
+- **Mixed brands and generations**, often with missing chargers and boxes.
+
+None of this makes a lot worthless. It means the lot has to be **sorted before it can be sold**, which suits resellers with a bench, a spreadsheet and some repair skills better than first-time buyers.
+
+## Step 1: Receive and log every unit before you test anything
+
+Open the carton, count the units and compare the count with the lot description. Photograph the opened carton. Then give each phone a row in a spreadsheet with its brand, model, color, storage (if you can read it), IMEI and a visible-damage note. Put a small numbered label on the back of each phone that matches its row.
+
+Logging first gives you a record if a unit goes missing later. Our guide to [receiving liquidation freight](/guides/receiving-liquidation-freight-dock-liftgate-damage-claims) explains how to note shipping damage at delivery.
+
+## Step 2: Safety check the batteries
+
+Before any phone goes on a charger, look at it from the side. A screen or back panel lifting away from the frame usually means a **swollen lithium battery**. Do not charge, press or puncture it. Set swollen or visibly damaged units aside in a fire-safe container, away from other stock.
+
+Damaged and swollen lithium batteries have strict transport rules — US DOT hazardous materials regulations in the US and the Transportation of Dangerous Goods rules in Canada — and many carriers will not accept them in normal parcels. In practice they go to a battery or electronics recycler, not back into the resale stream. Call2Recycle runs battery drop-off programs in both the US and Canada.
+
+## Step 3: Sort into four piles
+
+Once units are logged and safe, run a short test on each (setup, screen and touch, cameras, audio, charging, buttons, Wi-Fi, cellular) and put every phone into one of four piles.
+
+1. **Resell as is.** Clean IMEI, no account lock, fully working. Grade it (for example A, B or C for cosmetic condition) and move it to listing.
+2. **Repair first.** Clean and unlocked, but with one fixable fault: a cracked screen, a worn battery, a loose charging port. Keep it only if the repair cost plus your time still leaves margin after a realistic sale price.
+3. **Parts.** Units with an account lock you cannot clear, a reported IMEI, board faults or several major defects. Screens, cameras, housings and small parts still have buyers, but the phone itself must never be sold as working.
+4. **Recycle.** Units that are crushed, water-damaged beyond use, have swollen batteries, or are old models with little parts demand.
+
+The CTIA, the US wireless industry association, has published voluntary grading scales for pre-owned devices. They are useful for wording, but nothing is mandatory, so write down what your own grades mean.
+
+## Step 4: Handle account locks and managed phones the right way
+
+Account locks are the single biggest reason a phone moves from pile 1 to pile 3.
+
+- **iPhone and iPad:** Activation Lock ties the device to an Apple Account through Find My. Only the owner, or the original seller with proof of purchase, can have it removed.
+- **Android:** Google's Factory Reset Protection (FRP) asks for the last Google account used on the phone after a reset. Samsung phones can also have **Reactivation Lock** linked to a Samsung account.
+- **Managed devices:** a "Remote Management" screen means the phone is still enrolled in an organization's device management and must be released by that organization.
+
+Tools sold as "bypasses" are not a fix: they can break manufacturer terms and expose you to buyer claims later. Record the lock on the unit's row and treat it as parts unless it is properly released.
+
+## Step 5: Wipe data and record it
+
+Every phone that leaves your bench — to a customer, a parts buyer or a recycler — should be erased. On modern iPhones and Android phones with encryption turned on, a full factory reset from Settings makes the old data unreadable. Confirm that the phone boots to the welcome screen afterwards, and add the date and "wiped" to its spreadsheet row.
+
+Businesses that handle many devices often use NIST SP 800-88, the US government's media sanitization guideline, as their reference. A written routine and a log show buyers you take previous owners' data seriously.
+
+## Step 6: Match each pile to a resale channel
+
+Each pile has different buyers:
+
+- **Pile 1 (working, graded):** online marketplaces, your own store, local classifieds, and small phone shops that buy graded units in quantity.
+- **Pile 2 (repaired):** the same channels, described honestly as repaired; disclose any third-party screen or battery.
+- **Pile 3 (parts):** repair shops and parts buyers who purchase "for parts, not working" units in bulk; list them as exactly that, with the lock status stated.
+- **Pile 4 (recycle):** certified electronics recyclers. In the US, look for R2 or e-Stewards certification; in Canada, most provinces run electronics take-back programs (many through EPRA) with drop-off points.
+
+Many states, provinces and cities also have second-hand dealer rules that ask resellers of used electronics to register or keep records of what they buy and sell. Check the rules where you operate.
+
+## Plan the numbers before you buy a distressed lot
+
+Price a distressed lot on what the piles are likely to recover, not on the best case: estimate a share for each pile, a resale range per grade from recent sold listings, repair costs and recycling. Our guide to [cost per unit and retail value](/guides/liquidation-lot-profit-cost-per-unit-retail-value) shows how to turn those numbers into a landed cost per phone.
+
+On our site, phone lots are sold at a **fixed price** with no bidding ("Auction" is only our brand name). Each lot page describes where the stock comes from — for example a [mixed-generation iPhone case pack](/lot/iphone-mixed-generations-case-pack) from returns or a sourced-to-order [mixed-brand Android phones pallet](/lot/unlocked-android-phones-pallet) — and contents and condition vary from lot to lot. Canadian resellers can order too; the [Canada page](/canada) explains delivery to every province and CAD or USD invoicing.
+
+## Start with one carton and a written routine
+
+Start with one case pack, time each step, and see how your piles actually sell before you scale up to pallets. Browse the [phones and tablets lots](/lots/phones), or [request a quote](/order-list?mode=quote) for phone lots delivered anywhere in the US or Canada.`,
+  },
 ];
 
 GUIDES.push(...PROVINCE_GUIDES);

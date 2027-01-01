@@ -42,7 +42,7 @@ Each lot is labelled by where the stock comes from. **New overstock** is unsold 
 - **Battery health and parts history**: note the maximum capacity and any unknown-part messages.
 - **Function**: screen, cameras, audio, buttons, Face ID or Touch ID, charging.
 
-Our full checklist is in the guide to [buying used iPhones in bulk](${GUIDE_IPHONE}). Each lot page describes its own contents and condition, which vary from lot to lot. For several lots, or delivery to Canada, [request a quote](/order-list?mode=quote).`,
+Our full checklist is in the guide to [buying used iPhones in bulk](${GUIDE_IPHONE}); for mixed, damaged or locked returns, see how to [triage distressed phone inventory](/guides/distressed-phone-inventory-triage-liquidation) into resell, repair, parts and recycle piles. Each lot page describes its own contents and condition, which vary from lot to lot. For several lots, or delivery to Canada, [request a quote](/order-list?mode=quote).`,
       faqHeading: "Phone lots: frequently asked questions",
       faq: [
         ["Are these phone lots sold at auction?", "No. Auction is only part of our name. Every phone lot sells at a fixed price, shown on its page or, for lots marked “Price on request”, quoted to you. You add it to your order list and either order it or request a quote, with no bidding."],
